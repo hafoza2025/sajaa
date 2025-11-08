@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histology Exam - Cell, Epithelium & CT - Dr. Esraa 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .progress-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            padding: 40px;
+            min-height: 450px;
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .options {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e8f4f8;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-label {
+            font-weight: bold;
+            margin-right: 12px;
+            min-width: 25px;
+        }
+
+        .answer-section {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            display: none;
+        }
+
+        .answer-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .answer-section h3 {
+            color: #27ae60;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .answer-section h3::before {
+            content: "✓";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .answer-section p {
+            color: #2c3e50;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .arabic-explanation {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            display: none;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .arabic-explanation.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .arabic-explanation h3 {
+            color: #d35400;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .arabic-explanation h3::before {
+            content: "💡";
+            margin-left: 10px;
+            font-size: 24px;
+        }
+
+        .arabic-explanation p {
+            color: #2c3e50;
+            font-size: 17px;
+            line-height: 1.9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 40px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ccf2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .score-display h2 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .score-display p {
+            color: #34495e;
+            font-size: 20px;
+        }
+
+        .filter-section {
+            padding: 20px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .filter-section label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .filter-section select {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-section select:hover {
+            border-color: #667eea;
+        }
+
+        /* 📱 تحسين المظهر والتجاوب مع أجهزة الموبايل */
+        @media (max-width: 768px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 15px;
+            }
+
+            .progress-container {
+                padding: 15px 20px;
+            }
+
+            .question-container {
+                padding: 25px 20px;
+                min-height: auto;
+            }
+
+            .question-number {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .question-text {
+                font-size: 18px;
+                margin-bottom: 20px;
+                line-height: 1.5;
+            }
+
+            .option {
+                font-size: 14px;
+                padding: 12px 15px;
+                border-radius: 10px;
+            }
+
+            .option-label {
+                min-width: 20px;
+                margin-right: 8px;
+            }
+
+            .answer-section,
+            .arabic-explanation {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 10px;
+            }
+
+            .answer-section h3,
+            .arabic-explanation h3 {
+                font-size: 16px;
+            }
+
+            .answer-section p,
+            .arabic-explanation p {
+                font-size: 15px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .score-display {
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .score-display h2 {
+                font-size: 26px;
+            }
+
+            .score-display p {
+                font-size: 16px;
+            }
+
+            .filter-section {
+                padding: 15px 20px;
+                text-align: center;
+            }
+
+            .filter-section label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+
+            .filter-section select {
+                width: 100%;
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Histology MCQ Exam System</h1>
+            <p>Cell, Epithelium & Connective Tissue • Dr. Esraa 2026</p>
+        </div>
+
+        <div class="filter-section">
+            <label for="topicFilter">Filter by Topic:</label>
+            <select id="topicFilter" onchange="filterByTopic()">
+                <option value="all">All Questions</option>
+                <option value="cell">Cell Structure</option>
+                <option value="epithelium">Epithelium & Junctions</option>
+                <option value="ct">Connective Tissue</option>
+                <option value="cartilage">Cartilage</option>
+                <option value="bone">Bone</option>
+            </select>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span id="questionCounter">Question 1 of 100</span>
+                <span id="scoreCounter">Score: 0/0</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-number" id="questionNumber"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="answer-section" id="answerSection">
+                <h3>Correct Answer</h3>
+                <p id="correctAnswer"></p>
+            </div>
+
+            <div class="arabic-explanation" id="arabicExplanation">
+                <h3>مثال للحفظ</h3>
+                <p id="explanationText"></p>
+            </div>
+
+            <div class="score-display" id="scoreDisplay" style="display: none;">
+                <h2 id="finalScore"></h2>
+                <p id="scoreMessage"></p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+            <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                topic: "cell",
+                question: "The site of synthesis of ribosomal subunits is the:",
+                options: [
+                    "Rough endoplasmic reticulum",
+                    "Smooth endoplasmic reticulum",
+                    "Golgi apparatus",
+                    "Nucleolus"
+                ],
+                correct: 3,
+                arabicExplanation: "النواة (Nucleolus) هي المصنع الذي يصنع الريبوسومات - تخيلها مثل مصنع السيارات اللي بيصنع قطع الغيار (الريبوسومات) قبل ما تروح لخط الإنتاج الرئيسي"
+            },
+            {
+                id: 2,
+                topic: "cell",
+                question: "The Neurons are stable cells population and non-dividing.",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correct: 0,
+                arabicExplanation: "الخلايا العصبية (Neurons) مستقرة ولا تنقسم - مثل الموظف الدائم في الشركة، ما بيتغيرش أو يتبدل، عشان كده لو اتدمر صعب يتعوض"
+            },
+            {
+                id: 3,
+                topic: "cell",
+                question: "Concerning labile cells one of the following statements is TRUE:",
+                options: [
+                    "They leave cell cycle and are incapable of cell division",
+                    "They are replaced by division & differentiation of stem cell",
+                    "They are differentiated cells arrested in G0 stage",
+                    "They are non-dividing cells"
+                ],
+                correct: 1,
+                arabicExplanation: "الخلايا المتقلبة (Labile) تتجدد باستمرار من الخلايا الجذعية - مثل خلايا الجلد والأمعاء، دائماً بتموت وتتعوض بخلايا جديدة من المخزون (Stem cells)"
+            },
+            {
+                id: 4,
+                topic: "cell",
+                question: "The structure labeled 'A' in the electron micrograph is which of the following?",
+                options: [
+                    "Chromatin that is transcriptionally-active during interphase",
+                    "The site of ribosomal protein synthesis",
+                    "A barrier between the nucleus and cytoplasm",
+                    "The site of channels for the passage of molecules between the nucleoplasm and the cytoplasm"
+                ],
+                correct: 3,
+                arabicExplanation: "المسام النووية (Nuclear pores) هي البوابات بين النواة والسيتوبلازم - مثل أبواب المطار اللي بتسمح للناس (الجزيئات) تعدي من وإلى الطيارة (النواة)"
+            },
+            {
+                id: 5,
+                topic: "cell",
+                question: "All of the following are true for heterochromatin, EXCEPT:",
+                options: [
+                    "It is associated with the nucleolus",
+                    "It is basophilic with L.M.",
+                    "It is associated with the nuclear membrane",
+                    "It is the active part of the chromatin"
+                ],
+                correct: 3,
+                arabicExplanation: "الهيتروكروماتين (Heterochromatin) هو الجزء الغامق غير النشط من الكروماتين - تخيله مثل الملفات المؤرشفة في الدولاب، مش بنستخدمها حالياً، الجزء النشط اسمه Euchromatin (فاتح اللون)"
+            },
+            {
+                id: 6,
+                topic: "cell",
+                question: "Each of the following statements concerning the structure of the nuclear envelope is true, EXCEPT:",
+                options: [
+                    "It consists of 2 parallel membranes",
+                    "It contains nuclear pores",
+                    "It allows passage of molecules between nucleoplasm and cytoplasm",
+                    "The inner membrane is continuous with rER"
+                ],
+                correct: 3,
+                arabicExplanation: "الغلاف النووي له غشاءين منفصلين - الغشاء الخارجي هو اللي متصل بـ rER مش الداخلي، مثل بيت له سور خارجي متصل بالشارع وسور داخلي منفصل"
+            },
+            {
+                id: 7,
+                topic: "cell",
+                question: "Concerning the nucleus, all are true, EXCEPT:",
+                options: [
+                    "It is the largest organelle of the cell",
+                    "It is basophilic in RBCs",
+                    "It is surrounded by double membrane",
+                    "It directs protein synthesis in the cell"
+                ],
+                correct: 1,
+                arabicExplanation: "كريات الدم الحمراء الناضجة (RBCs) ليس لها نواة أصلاً - مثل الشنطة الفاضية عشان تشيل أكسجين أكتر، النواة بتطلع منها عشان توفر مساحة"
+            },
+            {
+                id: 8,
+                topic: "cell",
+                question: "Quiescent cells are:",
+                options: [
+                    "Unable to undergo mitosis",
+                    "In G0 stage",
+                    "In a continuous cell proliferation",
+                    "Replaced by division and differentiation of stem cells"
+                ],
+                correct: 1,
+                arabicExplanation: "الخلايا الهادئة (Quiescent) في مرحلة G0 - مثل الموظف في إجازة بدون مرتب، مش شغال حالياً لكن ممكن يرجع للشغل لو احتجناه (مثل خلايا الكبد)"
+            },
+            {
+                id: 9,
+                topic: "cell",
+                question: "Substances that must pass through the nuclear pores to assume their normal roles in cell functions include:",
+                options: [
+                    "mRNA",
+                    "Ribosomal subunits",
+                    "Ribosomal proteins",
+                    "All of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "كل هذه المواد تعبر من المسام النووية - مثل محطة الباص، الركاب (mRNA) طالعين والسواقين (Ribosomal proteins) داخلين، كل حاجة عابرة من نفس المكان"
+            },
+            {
+                id: 10,
+                topic: "cell",
+                question: "rRNA is synthesized by:",
+                options: [
+                    "Free polyribosomes",
+                    "SER",
+                    "Nucleolus",
+                    "Nuclear Lamins"
+                ],
+                correct: 2,
+                arabicExplanation: "النواة (Nucleolus) هي المصنع الوحيد لـ rRNA - مثل مصنع متخصص في إنتاج نوع واحد بس من المنتجات، ده شغله الرئيسي"
+            },
+            {
+                id: 11,
+                topic: "cell",
+                question: "All the following cells have short life span except:",
+                options: [
+                    "Blood cells",
+                    "Smooth muscle cells",
+                    "Epithelial cells of GIT",
+                    "None of the above"
+                ],
+                correct: 1,
+                arabicExplanation: "خلايا العضلات الملساء (Smooth muscle) تعيش طويلاً - مثل المباني القديمة الثابتة، بينما خلايا الدم والأمعاء تتجدد بسرعة مثل الورق اللي بنرميه كل يوم"
+            },
+            {
+                id: 12,
+                topic: "epithelium",
+                question: "The type of cell junction in the opposite figure is characterized by which of the following?",
+                options: [
+                    "It is called zonula adherens",
+                    "Adjacent cells are fused together",
+                    "Formed of 2 attachment plaques",
+                    "Present also in non-epithelial tissue"
+                ],
+                correct: 2,
+                arabicExplanation: "الديسموسوم (Desmosome) له لوحتين تثبيت - مثل الفيلكرو على الحذاء، كل جانب له لوحة تثبيت تمسك الخلايا المجاورة ببعض بقوة"
+            },
+            {
+                id: 13,
+                topic: "epithelium",
+                question: "The junction contains keratin filaments:",
+                options: [
+                    "Desmosome",
+                    "Zonula occludens",
+                    "Zonula adherens",
+                    "Gap junction"
+                ],
+                correct: 0,
+                arabicExplanation: "الديسموسوم يحتوي على خيوط الكيراتين - مثل الحبال القوية (الكيراتين) اللي بتربط الخلايا ببعض، عشان كده الجلد قوي ومش بينقطع بسهولة"
+            },
+            {
+                id: 14,
+                topic: "epithelium",
+                question: "Which is true for the junction at '1'?",
+                options: [
+                    "It is also called nexus",
+                    "Formed of 2 attachment plaques",
+                    "It seals the intercellular space",
+                    "It fixes the cells to the basement membrane"
+                ],
+                correct: 2,
+                arabicExplanation: "Tight junction تسد الفراغ بين الخلايا تماماً - مثل لما تلزق شريط لاصق على الشق، مش بيسمح لأي حاجة تعدي بين الخلايا"
+            },
+            {
+                id: 15,
+                topic: "epithelium",
+                question: "What is the correct histological description of the cell junctions at '5'?",
+                options: [
+                    "Also found in cardiac and smooth muscles",
+                    "Formed of half desmosome",
+                    "The intracellular space is sealed",
+                    "It is involved in cell-cell adhesion"
+                ],
+                correct: 0,
+                arabicExplanation: "Gap junctions موجودة في العضلات أيضاً - مثل شبكة الواي فاي بين الخلايا، تسمح بالتواصل السريع خصوصاً في عضلة القلب للتنسيق بين الانقباضات"
+            },
+            {
+                id: 16,
+                topic: "epithelium",
+                question: "Which of the following correctly matches type of junction in the opposite figure with its structure/function?",
+                options: [
+                    "At 4.......cells communication",
+                    "At 2.......called zonula occludens",
+                    "At 1.......have connexons channels",
+                    "At 5.......anchored to actin filaments"
+                ],
+                correct: 0,
+                arabicExplanation: "Gap junction (رقم 4) مسؤولة عن التواصل بين الخلايا - مثل التليفونات بين المكاتب، بتسمح بتبادل الرسائل والإشارات الصغيرة بسرعة"
+            },
+            {
+                id: 17,
+                topic: "epithelium",
+                question: "Which is TRUE for the tight junction?",
+                options: [
+                    "It is called nexus",
+                    "Formed of 2 attachment plaques",
+                    "Fixes the cells to the basement membrane",
+                    "There is sealing of the intercellular space"
+                ],
+                correct: 3,
+                arabicExplanation: "Tight junction تسد الفراغ بين الخلايا - مثل الباب المحكم اللي ما بيسمحش للهواء أو الماء يعدي، مهمة جداً في الأمعاء عشان ما تسربش المواد الضارة"
+            },
+            {
+                id: 18,
+                topic: "epithelium",
+                question: "Which is FALSE for the epithelial basement membrane?",
+                options: [
+                    "It is formed mainly of adhesive glycoproteins",
+                    "Epithelial cells are fixed to it by zonula occludens",
+                    "It directs wound repair",
+                    "Poor prognosis of malignancy is expected if invaded by tumor cells"
+                ],
+                correct: 1,
+                arabicExplanation: "الخلايا الطلائية تثبت على الغشاء القاعدي بـ Hemidesmosomes مش Zonula occludens - مثل المسامير (Hemidesmosomes) اللي بتثبت السجادة على الأرض"
+            },
+            {
+                id: 19,
+                topic: "ct",
+                question: "What do the granules of the cell in the opposite figure contain?",
+                options: [
+                    "Antibodies",
+                    "Histaminase",
+                    "Heparin",
+                    "Fibronectin"
+                ],
+                correct: 2,
+                arabicExplanation: "خلايا الماست (Mast cells) تحتوي على حبيبات الهيبارين والهستامين - مثل القنابل الصغيرة جاهزة للانفجار في الحساسية، الهيبارين يمنع التجلط والهستامين يسبب الالتهاب"
+            },
+            {
+                id: 20,
+                topic: "ct",
+                question: "Which one of the following cells is responsible for synthesis and release of antibodies during humoral immune response?",
+                options: [
+                    "Fibrocytes",
+                    "Mast cells",
+                    "Plasma cells",
+                    "Macrophage"
+                ],
+                correct: 2,
+                arabicExplanation: "خلايا البلازما (Plasma cells) هي مصنع الأجسام المضادة - مثل مصنع الذخيرة في الحرب، تنتج الصواريخ (الأجسام المضادة) لمحاربة الأعداء (الميكروبات)"
+            },
+            {
+                id: 21,
+                topic: "ct",
+                question: "Which is TRUE for the CT cell seen in the opposite figure?",
+                options: [
+                    "Shows metachromasia",
+                    "Contains many lysosomes",
+                    "Its cytoplasm is full of rER",
+                    "Its secretion causes allergic reaction"
+                ],
+                correct: 3,
+                arabicExplanation: "خلايا الماست (Mast cells) إفرازاتها تسبب الحساسية - لما تفرز الهستامين تحصل أعراض الحساسية مثل الحكة والعطس والاحمرار، مثل إنذار الحريق لما ينطلق يخلي الكل يتحرك"
+            },
+            {
+                id: 22,
+                topic: "ct",
+                question: "Macrophages are derived from:",
+                options: [
+                    "Blood monocytes",
+                    "Mesenchymal stem cells",
+                    "Plasma cells",
+                    "B lymphocytes"
+                ],
+                correct: 0,
+                arabicExplanation: "الماكروفاج (Macrophages) أصلها من خلايا الدم وحيدة النواة - مثل الجندي لما يتدرب (Monocyte في الدم) ويروح للميدان يبقى محارب متمرس (Macrophage في النسيج)"
+            },
+            {
+                id: 23,
+                topic: "ct",
+                question: "The function of the cell in the opposite diagram, is the synthesis of:",
+                options: [
+                    "Histamine",
+                    "Collagen",
+                    "Immunoglobulin",
+                    "Heparin"
+                ],
+                correct: 2,
+                arabicExplanation: "خلايا البلازما تنتج الإيمونوجلوبيولين (Immunoglobulin) - وهي الأجسام المضادة، مثل المصنع المتخصص في إنتاج السلاح لمحاربة الغزاة"
+            },
+            {
+                id: 24,
+                topic: "ct",
+                question: "Which one of the following statements concerning the fibroblasts is true?",
+                options: [
+                    "They can divide and differentiate into any type of connective tissue cells",
+                    "They secrete antibodies",
+                    "They are responsible for phagocytosis of foreign substances",
+                    "They synthesize fibers and matrix"
+                ],
+                correct: 3,
+                arabicExplanation: "الفيبروبلاست (Fibroblasts) تصنع الألياف والمادة الأساسية - مثل عمال البناء اللي بيصنعوا الطوب (الألياف) والأسمنت (المادة الأساسية) لبناء النسيج الضام"
+            },
+            {
+                id: 25,
+                topic: "ct",
+                question: "A mast cell DOES NOT have one of the following features:",
+                options: [
+                    "Shows metachromasia",
+                    "Has many lysosomes",
+                    "Its granules contain heparin and histamine",
+                    "Originates from hemopoietic stem cell"
+                ],
+                correct: 1,
+                arabicExplanation: "خلايا الماست ليس بها ليسوسومات كثيرة - الليسوسومات موجودة بكثرة في الماكروفاج (خلايا البلع)، بينما الماست خلايا بها حبيبات الهستامين والهيبارين بس"
+            },
+            {
+                id: 26,
+                topic: "ct",
+                question: "Which of the following organelles is most abundant in macrophages?",
+                options: [
+                    "Rough endoplasmic reticulum",
+                    "Golgi complex",
+                    "Lysosomes",
+                    "Smooth endoplasmic reticulum"
+                ],
+                correct: 2,
+                arabicExplanation: "الماكروفاج مليء بالليسوسومات (Lysosomes) - مثل المعدة الكيميائية، تحتوي إنزيمات هاضمة لتحطيم الميكروبات والخلايا الميتة"
+            },
+            {
+                id: 27,
+                topic: "ct",
+                question: "All of the following are characteristics of plasma cells, EXCEPT:",
+                options: [
+                    "Cart wheel like nucleus",
+                    "Well-developed Golgi apparatus",
+                    "Secretion of antibodies",
+                    "Abundant smooth endoplasmic reticulum"
+                ],
+                correct: 3,
+                arabicExplanation: "خلايا البلازما بها rER كثير مش SER - لأنها تصنع بروتينات (الأجسام المضادة)، والبروتينات تتصنع على rER مش SER، مثل مصنع الملابس محتاج ماكينات خياطة مش ماكينات حديد"
+            },
+            {
+                id: 28,
+                topic: "ct",
+                question: "As regard mast cells, which one of the following statements is true:",
+                options: [
+                    "It originates from mesenchymal cell",
+                    "It contains scanty basophilic granules",
+                    "It can be stained by toluidine blue",
+                    "It has spherical eccentric nucleus"
+                ],
+                correct: 2,
+                arabicExplanation: "خلايا الماست تصبغ بصبغة التولويدين الأزرق وتظهر بلون مختلف (Metachromasia) - مثل السحر، الصبغة زرقاء لكن الخلايا تظهر بنفسجية أو حمراء بسبب تفاعل مع الهيبارين"
+            },
+            {
+                id: 29,
+                topic: "ct",
+                question: "Which of the following are the most common connective tissue cells?",
+                options: [
+                    "Fibroblasts",
+                    "Macrophages",
+                    "Mast cells",
+                    "Plasma cells"
+                ],
+                correct: 0,
+                arabicExplanation: "الفيبروبلاست هي أكثر خلايا النسيج الضام انتشاراً - مثل عمال البناء في الموقع، هم الأغلبية لأنهم المسؤولين عن بناء وصيانة النسيج باستمرار"
+            },
+            {
+                id: 30,
+                topic: "ct",
+                question: "Which of the following cells are responsible for the synthesis of the ground substance?",
+                options: [
+                    "Undifferentiated mesenchymal cells",
+                    "Fibroblasts",
+                    "Plasma cells",
+                    "Macrophages"
+                ],
+                correct: 1,
+                arabicExplanation: "الفيبروبلاست تصنع المادة الأساسية (Ground substance) - مثل الأسمنت بين الطوب، المادة الأساسية هي الجل اللي بيملأ الفراغات بين الألياف في النسيج الضام"
+            },
+            {
+                id: 31,
+                topic: "ct",
+                question: "Cells that are generally fixed to connective tissue include each of following, EXCEPT:",
+                options: [
+                    "Fibroblasts",
+                    "Plasma cells",
+                    "Mast cells",
+                    "Fibrocytes"
+                ],
+                correct: 1,
+                arabicExplanation: "خلايا البلازما متحركة ومش ثابتة - تيجي من الدم للنسيج عشان تنتج الأجسام المضادة، مثل الدكتور المتنقل اللي بيزور المرضى في بيوتهم"
+            },
+            {
+                id: 32,
+                topic: "ct",
+                question: "The connective tissue cell that secretes histamine is:",
+                options: [
+                    "Fibroblast",
+                    "Macrophage",
+                    "Plasma cell",
+                    "Mast cell"
+                ],
+                correct: 3,
+                arabicExplanation: "خلايا الماست تفرز الهستامين - وهو المسبب الرئيسي لأعراض الحساسية، مثل زر الإنذار اللي لما تدوس عليه يحصل صوت عالي (أعراض الحساسية)"
+            },
+            {
+                id: 33,
+                topic: "ct",
+                question: "On microscopic examination of subcutaneous tissue of a mice suffering from severe allergy, choose one of the following cells that was evidently seen in most sections:",
+                options: [
+                    "Fibroblasts",
+                    "Mast cells",
+                    "Plasma cells",
+                    "Macrophages"
+                ],
+                correct: 1,
+                arabicExplanation: "في الحساسية الشديدة تزيد خلايا الماست - لأنها المسؤولة عن إفراز الهستامين، مثل لما الإطفائيين يزيدوا عددهم في منطقة معرضة للحرائق"
+            },
+            {
+                id: 34,
+                topic: "ct",
+                question: "What are the synthetic products of the cell in the opposite diagram?",
+                options: [
+                    "Histamine & fibronectin",
+                    "Collagen & antibodies",
+                    "Chondroitin sulfate & collagen",
+                    "Hyaluronic acid & proteoglycans"
+                ],
+                correct: 2,
+                arabicExplanation: "الفيبروبلاست ينتج الكولاجين والمادة الأساسية (مثل Chondroitin sulfate) - مثل مصنع ينتج الطوب والأسمنت معاً لبناء البيت (النسيج الضام)"
+            },
+            {
+                id: 35,
+                topic: "ct",
+                question: "Which one of the following statements is matching the CT cell to its nucleus?",
+                options: [
+                    "Undifferentiated mesenchymal cell......... Signet-ring appearance",
+                    "Plasma cell......... Pale basophilic",
+                    "Macrophage......... Kidney-shaped",
+                    "Mast cell......... Spherical metachromatic"
+                ],
+                correct: 2,
+                arabicExplanation: "الماكروفاج نواتها على شكل الكلية (Kidney-shaped) - تخيل حبة الفول، منحنية ومميزة، سهل تتعرف عليها تحت الميكروسكوب"
+            },
+            {
+                id: 36,
+                topic: "ct",
+                question: "Myofibroblasts:",
+                options: [
+                    "Contain an extensive network of rough endoplasmic reticulum",
+                    "Are larger than fibroblasts and with more processes",
+                    "Contain actin and myosin filaments",
+                    "Have small elongated nuclei"
+                ],
+                correct: 2,
+                arabicExplanation: "الميوفيبروبلاست (Myofibroblasts) تحتوي على خيوط أكتين وميوسين - مثل الفيبروبلاست لكن بقوة عضلية، تساعد في شد الجروح وإغلاقها، مثل الخياط اللي بيشد الخيط"
+            },
+            {
+                id: 37,
+                topic: "ct",
+                question: "Which of the following correctly matches the CT cell with its specific function?",
+                options: [
+                    "Fibroblast................... Synthesis of proteoglycans aggregates",
+                    "Macrophage ...................Initiation of local allergic response",
+                    "Plasma cell...................Maintenance of CT matrix",
+                    "Mast cell................... Synthesis and secretion of antibodies"
+                ],
+                correct: 0,
+                arabicExplanation: "الفيبروبلاست تصنع البروتيوجليكان (Proteoglycans) - جزء من المادة الأساسية، مثل الإسفنج الطبيعي اللي بيمتص الماء ويعطي النسيج ليونته"
+            },
+            {
+                id: 38,
+                topic: "ct",
+                question: "Which statement best describes the cells at B in the opposite figure?",
+                options: [
+                    "They are derived from blood monocytes",
+                    "Their cytoplasm is deeply eosinophilic",
+                    "They are called tendon cells",
+                    "Their cytoplasm has well developed sER"
+                ],
+                correct: 1,
+                arabicExplanation: "الفايبروسايت (Fibrocytes) سيتوبلازمها وردية غامقة (Eosinophilic) - الفايبروسايت هي الفيبروبلاست الناضجة الهادئة، مثل العامل بعد التقاعد، نشاطه قل وخلاصه بقى أقل"
+            },
+            {
+                id: 39,
+                topic: "ct",
+                question: "Which is TRUE for this type of tissue in the opposite figure?",
+                options: [
+                    "It contains all types of fibers",
+                    "It forms the supporting network of lymph node",
+                    "It is avascular but richly innervated",
+                    "It has a role in thermal insulation of the body"
+                ],
+                correct: 1,
+                arabicExplanation: "النسيج الشبكي (Reticular CT) يكون الشبكة الداعمة للعقد الليمفاوية والطحال - مثل الهيكل الحديدي للبناية، يدعم خلايا الدم البيضاء والحمراء"
+            },
+            {
+                id: 40,
+                topic: "ct",
+                question: "Where is the type of tissue that is formed mainly of the type of fibers in the opposite photo?",
+                options: [
+                    "Lamina propria",
+                    "Stroma of spleen",
+                    "Embryo",
+                    "Tendons"
+                ],
+                correct: 3,
+                arabicExplanation: "الأوتار (Tendons) تتكون بشكل أساسي من ألياف الكولاجين من النوع الأول - مثل الحبال القوية جداً اللي بتربط العضلات بالعظام، لازم تكون قوية عشان تتحمل الشد"
+            },
+            {
+                id: 41,
+                topic: "cartilage",
+                question: "The cartilage is characterized by:",
+                options: [
+                    "Being a modified type of CT",
+                    "Having calcified ground substance",
+                    "The extracellular matrix is secreted by cartilage cells",
+                    "Penetrated by little amount of blood vessels & nerves"
+                ],
+                correct: 0,
+                arabicExplanation: "الغضروف نوع معدل من النسيج الضام - مثل نوع خاص من البلاستيك القوي والمرن، له خصائص النسيج الضام لكن أقوى وأكثر صلابة"
+            },
+            {
+                id: 42,
+                topic: "cartilage",
+                question: "The cartilage differs from CT in that:",
+                options: [
+                    "It contains abundant mesenchymal cells",
+                    "Rich vascularity of the matrix",
+                    "It has a firm gel-like ground substance",
+                    "It is rich in nerves & lymphatic vessels"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف له مادة أساسية صلبة مثل الجل - مثل الجيلي القوي، لا سائل ولا صلب تماماً، يعطي المرونة والقوة معاً"
+            },
+            {
+                id: 43,
+                topic: "cartilage",
+                question: "The TRUE statement concerning the perichondrium is:",
+                options: [
+                    "It is a fibrocellular membrane covering all types of cartilage",
+                    "Its chondrogenic layer is rich in chondrocytes",
+                    "Its fibrous layer is rich in type III collagen",
+                    "It is responsible for the appositional growth of the cartilage"
+                ],
+                correct: 3,
+                arabicExplanation: "السمحاق الغضروفي (Perichondrium) مسؤول عن النمو بالإضافة - مثل لما تضيف طبقة جديدة على الكيك من برة، الطبقة الداخلية بتولد خلايا غضروفية جديدة تضاف للسطح"
+            },
+            {
+                id: 44,
+                topic: "cartilage",
+                question: "The perichondrium is covering:",
+                options: [
+                    "Hyaline & elastic cartilage",
+                    "Hyaline & white fibrocartilage",
+                    "Hyaline cartilage only",
+                    "None of the above"
+                ],
+                correct: 0,
+                arabicExplanation: "السمحاق الغضروفي يغطي الغضروف الهياليني والمرن فقط - الغضروف الليفي الأبيض ما عندوش سمحاق، مثل البيت اللي ليه سور والعمارة السكنية من غير سور"
+            },
+            {
+                id: 45,
+                topic: "cartilage",
+                question: "Concerning the extracellular matrix of cartilage, the TRUE answer is:",
+                options: [
+                    "It is maintained by chondroblasts",
+                    "Nutrients & oxygen diffuse through it to reach the chondrocytes",
+                    "It is responsible for firmness of cartilage",
+                    "All of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "كل الإجابات صحيحة - المصفوفة خارج الخلايا في الغضروف مثل البيئة المحيطة بالسمك في الحوض، توفر الغذاء والأكسجين وتعطي القوة والصلابة للغضروف"
+            },
+            {
+                id: 46,
+                topic: "cartilage",
+                question: "The main type of collagen in the extracellular matrix of cartilage is:",
+                options: [
+                    "Type I",
+                    "Type II",
+                    "Type III",
+                    "Type IV"
+                ],
+                correct: 1,
+                arabicExplanation: "الكولاجين من النوع الثاني (Type II) هو الأساسي في الغضروف - مثل نوع خاص من الخيوط المرنة، أقل قوة من النوع الأول لكن أكثر مرونة، مناسب للغضروف"
+            },
+            {
+                id: 47,
+                topic: "cartilage",
+                question: "Chondroblasts are:",
+                options: [
+                    "One of the bone cells",
+                    "Located in the outer layer of perichondrium",
+                    "Imprisoned inside lacunae",
+                    "Flattened oval cells with basophilic cytoplasm"
+                ],
+                correct: 3,
+                arabicExplanation: "الكوندروبلاست (Chondroblasts) خلايا مفلطحة بيضاوية بسيتوبلازم قاعدي - مثل العامل النشيط، السيتوبلازم الأزرق (قاعدي) يدل على نشاط تصنيع بروتينات الغضروف"
+            },
+            {
+                id: 48,
+                topic: "cartilage",
+                question: "The hyaline cartilage is characterized by all of the following EXCEPT:",
+                options: [
+                    "It is covered by perichondrium except inside joint cavities",
+                    "It has a glassy translucent matrix",
+                    "Collagen fibers present are only of type II",
+                    "Chondrocytes are arranged 1-3 per lacuna"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف الهياليني يحتوي كولاجين نوع 2 بشكل أساسي لكن مش الوحيد - في أنواع أخرى بنسب أقل، مثل الوصفة اللي المكون الرئيسي طحين لكن في مكونات تانية صغيرة"
+            },
+            {
+                id: 49,
+                topic: "cartilage",
+                question: "In hyaline cartilage:",
+                options: [
+                    "The fibers cannot be seen",
+                    "The fibers have the same refractive index as the ground substance",
+                    "The chondrocytes are 1-3 per lacuna",
+                    "All of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "كل الإجابات صحيحة - الألياف مش باينة لأن ليها نفس معامل الانكسار للمادة الأساسية، مثل الزجاج في الماء، مش هتشوفه لأنهم شفافين بنفس الدرجة"
+            },
+            {
+                id: 50,
+                topic: "cartilage",
+                question: "The following features are characteristic of elastic cartilage, EXCEPT:",
+                options: [
+                    "It is always covered by perichondrium",
+                    "It constitutes most of the cartilaginous skeleton in the embryo",
+                    "Its matrix is rich in elastic fibers",
+                    "The chondrocytes are arranged 1-3 per lacuna"
+                ],
+                correct: 1,
+                arabicExplanation: "الهيكل الغضروفي للجنين يتكون من غضروف هياليني مش مرن - الغضروف المرن موجود في أماكن محددة فقط مثل الأذن، مش في كل الهيكل"
+            },
+            {
+                id: 51,
+                topic: "cartilage",
+                question: "The perichondrium is present in the following types of cartilage, EXCEPT:",
+                options: [
+                    "Tracheal cartilage",
+                    "Bronchi",
+                    "Articular cartilage of synovial joints",
+                    "Cartilage of ear pinna"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف المفصلي (Articular cartilage) ليس له سمحاق - لأنه داخل المفصل ومحتاج سطح أملس للانزلاق، السمحاق هيخليه خشن، مثل زلاجة الجليد محتاجة سطح أملس"
+            },
+            {
+                id: 52,
+                topic: "cartilage",
+                question: "The white fibrocartilage is characterized by:",
+                options: [
+                    "Being always covered by perichondrium",
+                    "Its presence in external auditory canal",
+                    "Containing collagen type I",
+                    "Translucent extracellular matrix"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف الليفي الأبيض يحتوي كولاجين نوع 1 - مش نوع 2، عشان كده أقوى وأقل مرونة، موجود في الأقراص بين الفقرات لتحمل الضغط الشديد"
+            },
+            {
+                id: 53,
+                topic: "cartilage",
+                question: "This type of cartilage is NOT characterized by:",
+                options: [
+                    "Being always covered by perichondrium",
+                    "Having yellowish color in fresh state",
+                    "Being present in temporomandibular joint",
+                    "Having chondrocytes 1-3/ lacuna"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف المرن (Elastic cartilage) مش موجود في المفصل الفكي الصدغي - المفصل ده فيه غضروف ليفي أبيض، الغضروف المرن موجود في الأذن والحنجرة"
+            },
+            {
+                id: 54,
+                topic: "cartilage",
+                question: "Which is TRUE for the perichondrium?",
+                options: [
+                    "Formed of outer fibrous & inner cellular layer",
+                    "Its cellular layer contains osteoblasts",
+                    "Covers the external surface of bone",
+                    "Present inside joint cavities"
+                ],
+                correct: 0,
+                arabicExplanation: "السمحاق الغضروفي له طبقتين: خارجية ليفية وداخلية خلوية - مثل الساندويتش، الطبقة الليفية للحماية والداخلية لتوليد خلايا غضروفية جديدة"
+            },
+            {
+                id: 55,
+                topic: "cartilage",
+                question: "The cartilage is usually covered by perichondrium EXCEPT:",
+                options: [
+                    "During interstitial growth",
+                    "Inside joint cavities",
+                    "White fibrocartilage",
+                    "a & b",
+                    "b & c"
+                ],
+                correct: 4,
+                arabicExplanation: "السمحاق الغضروفي مش موجود في المفاصل ولا في الغضروف الليفي - داخل المفاصل محتاج سطح أملس، والغضروف الليفي قوي وما يحتاجش حماية إضافية"
+            },
+            {
+                id: 56,
+                topic: "cartilage",
+                question: "The elastic cartilage is present in:",
+                options: [
+                    "Intervertebral disc",
+                    "Temporomandibular joint",
+                    "Epiglottis",
+                    "Being present in the skeleton of the embryo"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف المرن موجود في لسان المزمار (Epiglottis) - يغطي القصبة الهوائية أثناء البلع، محتاج يكون مرن جداً عشان يطلع وينزل بسرعة"
+            },
+            {
+                id: 57,
+                topic: "cartilage",
+                question: "In this type of cartilage:",
+                options: [
+                    "The fibers cannot be seen",
+                    "It is present in the epiglottis",
+                    "The chondrocytes are 1-3 per lacuna",
+                    "b & c",
+                    "None of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "الغضروف المرن موجود في لسان المزمار والخلايا 1-3 في كل فجوة - الألياف المرنة باينة لكن بصبغات خاصة، الخلايا قليلة ومتباعدة"
+            },
+            {
+                id: 58,
+                topic: "cartilage",
+                question: "The cartilage is characterized by:",
+                options: [
+                    "Calcified matrix",
+                    "Collagen type IV in the matrix",
+                    "Highly vascular",
+                    "None of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "كل الإجابات خاطئة - الغضروف عادة مش متكلس إلا في حالات خاصة، الكولاجين نوع 2 مش 4، وهو غير مُوَعّى (ما فيهوش أوعية دموية)"
+            },
+            {
+                id: 59,
+                topic: "cartilage",
+                question: "The epiphyseal plate is formed of................... cartilage, while the temporomandibular joint contains .........cartilage.",
+                options: [
+                    "Hyaline & elastic",
+                    "Hyaline & white fibrocartilage",
+                    "Elastic & white fibrocartilage",
+                    "Both are elastic"
+                ],
+                correct: 1,
+                arabicExplanation: "صفيحة النمو من غضروف هياليني والمفصل الفكي من غضروف ليفي أبيض - صفيحة النمو محتاجة مرونة للنمو، والمفصل الفكي محتاج قوة لتحمل المضغ"
+            },
+            {
+                id: 60,
+                topic: "cartilage",
+                question: "The white fibrocartilage is found in:",
+                options: [
+                    "Ear pinna",
+                    "Skeleton of the embryo",
+                    "Articular surfaces of synovial joints",
+                    "None of the above"
+                ],
+                correct: 3,
+                arabicExplanation: "كل الإجابات خاطئة - الغضروف الليفي الأبيض موجود في الأقراص بين الفقرات والمفصل الفكي الصدغي، مش في الأماكن المذكورة"
+            },
+            {
+                id: 61,
+                topic: "cartilage",
+                question: "The TRUE statement for chondroblasts is:",
+                options: [
+                    "They are present in lacunae",
+                    "They have eosinophilic cytoplasm",
+                    "They secrete cartilage matrix",
+                    "They are multinucleated"
+                ],
+                correct: 2,
+                arabicExplanation: "الكوندروبلاست تفرز مصفوفة الغضروف - مثل العامل اللي بيصب الأسمنت، نشطة وتبني الغضروف، بعدين تصير محاصرة جوه (كوندروسايت)"
+            },
+            {
+                id: 62,
+                topic: "cartilage",
+                question: "The blood vessels in cartilage are located:",
+                options: [
+                    "In the outer layer of perichondrium",
+                    "In the inner layer of perichondrium",
+                    "Surrounding the capsule of chondrocytes",
+                    "In the extracellular matrix"
+                ],
+                correct: 0,
+                arabicExplanation: "الأوعية الدموية في الطبقة الخارجية للسمحاق الغضروفي - الغضروف نفسه ما فيهوش أوعية، الغذاء والأكسجين يوصلوا بالانتشار من السطح، مثل الإسفنج يمتص الماء"
+            },
+            {
+                id: 63,
+                topic: "cartilage",
+                question: "The hyaline cartilage is present in which of the following sites?",
+                options: [
+                    "Intervertebral disc",
+                    "Temporomandibular joint",
+                    "Epiglottis",
+                    "Articular surface of synovial joints"
+                ],
+                correct: 3,
+                arabicExplanation: "الغضروف الهياليني موجود على أسطح المفاصل الزليلية - يعطي سطح أملس للانزلاق السلس، مثل الزيت على المفصلات عشان تتحرك بدون احتكاك"
+            },
+            {
+                id: 64,
+                topic: "cartilage",
+                question: "Extracellular matrix of hyaline cartilage contains which of the following?",
+                options: [
+                    "Type I collagen",
+                    "Fibronectin",
+                    "Hydroxyapatite crystals",
+                    "60-80% water"
+                ],
+                correct: 3,
+                arabicExplanation: "مصفوفة الغضروف الهياليني تحتوي 60-80% ماء - عشان كده مرن وقادر على امتصاص الصدمات، مثل الإسفنج المبلول، الماء يعطيه المرونة"
+            },
+            {
+                id: 65,
+                topic: "cartilage",
+                question: "The type of cartilage seen in the attached photo is present in the symphysis pubis and intervertebral disc:",
+                options: [
+                    "True",
+                    "False"
+                ],
+                correct: 0,
+                arabicExplanation: "الغضروف الليفي الأبيض موجود في ارتفاق العانة والأقراص بين الفقرات - يتحمل ضغط وشد كبير، مثل وسادة قوية بين العظام"
+            },
+            {
+                id: 66,
+                topic: "cartilage",
+                question: "What are the cells in the opposite photo responsible for?",
+                options: [
+                    "Nutrition of all types of cartilage",
+                    "Formation of cell nests in hyaline cartilage",
+                    "Appositional growth in elastic cartilage",
+                    "The eosinophilic matrix in WFC"
+                ],
+                correct: 2,
+                arabicExplanation: "الكوندروبلاست مسؤولة عن النمو بالإضافة في الغضروف المرن - تضيف طبقات جديدة من برة، مثل لما تضيف طبقات على البصلة من الخارج"
+            },
+            {
+                id: 67,
+                topic: "cartilage",
+                question: "Which is a histological difference between young & mature chondrocytes?",
+                options: [
+                    "Young chondrocytes are parallel to the perichondrium",
+                    "Young chondrocytes are situated in cell nests",
+                    "Mature chondrocytes are present in the cellular layer of perichondrium",
+                    "Mature chondrocytes are absent in WFC"
+                ],
+                correct: 0,
+                arabicExplanation: "الخلايا الغضروفية الصغيرة موازية للسمحاق - قريبة من السطح ومصطفة بشكل منظم، الخلايا الكبيرة في العمق ومتجمعة في أعشاش"
+            },
+            {
+                id: 68,
+                topic: "cartilage",
+                question: "Why hyaline cartilage has a glassy & translucent appearance of its matrix?",
+                options: [
+                    "The matrix contains hyaluronic acid & collagen type II",
+                    "Has widely-separated cell nests in its matrix",
+                    "The ground substance has the same refractive index of the matrix fibers",
+                    "The matrix contains 60-80% tissue fluid"
+                ],
+                correct: 2,
+                arabicExplanation: "الغضروف الهياليني شفاف لأن المادة الأساسية والألياف لهم نفس معامل الانكسار - مثل لما تحط زجاج في الماء، مش هتشوف حدوده لأن الضوء بيعدي بنفس الطريقة"
+            },
+            {
+                id: 69,
+                topic: "cartilage",
+                question: "Which best describes the elastic cartilage?",
+                options: [
+                    "The fibers cannot be seen",
+                    "It is present in the epiglottis",
+                    "Has avascular calcified matrix",
+                    "Not usually covered by perichondrium"
+                ],
+                correct: 1,
+                arabicExplanation: "الغضروف المرن موجود في لسان المزمار - محتاج مرونة عالية عشان يغطي القصبة الهوائية بسرعة أثناء البلع، مثل غطاء مرن ينفتح وينغلق"
+            },
+            {
+                id: 70,
+                topic: "cartilage",
+                question: "Concerning the pointed structure in the opposite histological photo, which of the following is true?",
+                options: [
+                    "Covering all types of cartilage",
+                    "Rich in chondrocytes",
+                    "Avascular fibrous sheath",
+                    "A chondrogenic membrane"
+                ],
+                correct: 3,
+                arabicExplanation: "السمحاق الغضروفي (Perichondrium) هو غشاء مولد للغضروف - الطبقة الداخلية تولد خلايا غضروفية جديدة، مثل المصنع الذي ينتج عمال جدد باستمرار"
+            },
+            {
+                id: 71,
+                topic: "cartilage",
+                question: "Which is TRUE for the elastic cartilage?",
+                options: [
+                    "Very flexible, can bear mechanical stress",
+                    "Has whitish color in fresh state",
+                    "Never covered by perichondrium",
+                    "Being present in the skeleton of the embryo"
+                ],
+                correct: 0,
+                arabicExplanation: "الغضروف المرن مرن جداً ويتحمل الضغط الميكانيكي - مثل المطاط، يمكن ثنيه كثيراً ويرجع لشكله الأصلي، موجود في الأذن تستطيع ثنيها بسهولة"
+            },
+            {
+                id: 72,
+                topic: "bone",
+                question: "In compact bone, Volkmann's canals connect:",
+                options: [
+                    "The periosteum to the bone matrix",
+                    "Haversian canals to each other",
+                    "Bone matrix to bone marrow cavity",
+                    "Haversian canals to osteocytes"
+                ],
+                correct: 1,
+                arabicExplanation: "قنوات فولكمان (Volkmann's canals) تربط قنوات هافرس ببعضها - مثل الشوارع الجانبية بين الطرق الرئيسية، تسمح بمرور الأوعية الدموية بين الأوستيونات"
+            },
+            {
+                id: 73,
+                topic: "bone",
+                question: "Interstitial bone lamellae of the compact bone represent:",
+                options: [
+                    "Newly formed osteons",
+                    "Pre-existing osteons",
+                    "The structural unit of the compact bone",
+                    "Inner layer of the periosteum"
+                ],
+                correct: 1,
+                arabicExplanation: "الصفائح الخلالية (Interstitial lamellae) هي بقايا أوستيونات قديمة - مثل أنقاض المباني القديمة بين المباني الجديدة، كانت أوستيونات كاملة لكن تهدمت جزئياً"
+            },
+            {
+                id: 74,
+                topic: "bone",
+                question: "Cancellous bone is characterized by all of the following, EXCEPT:",
+                options: [
+                    "It is covered by periosteum",
+                    "It contains multiple bone marrow cavities",
+                    "It is formed of branching bone trabeculae",
+                    "It contains mature Haversian system"
+                ],
+                correct: 3,
+                arabicExplanation: "العظم الإسفنجي ليس له أوستيونات (Haversian systems) - الأوستيونات موجودة في العظم المدمج فقط، العظم الإسفنجي عبارة عن عوارض عظمية رفيعة مثل الإسفنج"
+            },
+            {
+                id: 75,
+                topic: "bone",
+                question: "Bone matrix contains:",
+                options: [
+                    "Type I collagen fibers",
+                    "Type I & II collagen fibers",
+                    "Type I collagen fibers & reticular fibers",
+                    "Type I collagen & elastic fibers"
+                ],
+                correct: 0,
+                arabicExplanation: "مصفوفة العظم تحتوي كولاجين نوع 1 فقط - أقوى أنواع الكولاجين، مثل حديد التسليح في الخرسانة، يعطي العظم قوة شد عالية"
+            },
+            {
+                id: 76,
+                topic: "bone",
+                question: "As regards the cell organelles of the osteoclast, the organelle that is directly related to its function is:",
+                options: [
+                    "Ribosomes",
+                    "Golgi complex",
+                    "rER",
+                    "Lysosomes"
+                ],
+                correct: 3,
+                arabicExplanation: "الليسوسومات (Lysosomes) مهمة لوظيفة الأوستيوكلاست - تحتوي إنزيمات هاضمة لتحليل العظم، مثل المعدة الكيميائية تهضم مصفوفة العظم"
+            },
+            {
+                id: 77,
+                topic: "bone",
+                question: "Osteoclast is characterized by all of the following, EXCEPT:",
+                options: [
+                    "It originates from osteoprogenitor cells",
+                    "It has a ruffled border & another smooth border",
+                    "It is a large multinucleated cell",
+                    "It is responsible for bone resorption"
+                ],
+                correct: 0,
+                arabicExplanation: "الأوستيوكلاست مصدره خلايا الدم وحيدة النواة مش من الخلايا العظمية الأولية - يأتي من الدم مثل الجنود الذين يأتون من معسكر آخر لتنفيذ مهمة الهدم"
+            },
+            {
+                id: 78,
+                topic: "bone",
+                question: "Osteon is characterized by all of the following, EXCEPT:",
+                options: [
+                    "It is the structural unit of cancellous bone",
+                    "It consists of concentric bone lamellae",
+                    "Bone lamellae are from 4-20",
+                    "A Haversian canal runs in its center"
+                ],
+                correct: 0,
+                arabicExplanation: "الأوستيون هو الوحدة البنائية للعظم المدمج مش الإسفنجي - العظم الإسفنجي وحدته البنائية هي العوارض (Trabeculae)، مثل الفرق بين بناية شاهقة منظمة وسقالات حديدية"
+            },
+            {
+                id: 79,
+                topic: "bone",
+                question: "Blood monocytes can differentiate into:",
+                options: [
+                    "CT macrophages",
+                    "Osteoclasts",
+                    "Osteoprogenitor cells",
+                    "a & b"
+                ],
+                correct: 3,
+                arabicExplanation: "خلايا الدم وحيدة النواة تتحول إلى ماكروفاج نسيجي أو أوستيوكلاست - مثل الجندي الذي يمكن أن يصبح حارس أمن (ماكروفاج) أو عامل هدم (أوستيوكلاست) حسب الحاجة"
+            },
+            {
+                id: 80,
+                topic: "bone",
+                question: "All of the following are TRUE about osteocytes, EXCEPT:",
+                options: [
+                    "They are present in lacunae",
+                    "They possess long processes",
+                    "They are responsible for bone resorption",
+                    "They maintain the bone matrix"
+                ],
+                correct: 2,
+                arabicExplanation: "الأوستيوسايت ليست مسؤولة عن تحليل العظم - وظيفتها صيانة العظم فقط، الأوستيوكلاست هي المسؤولة عن التحليل، مثل الفرق بين المهندس الصيانة والعامل الذي يهدم المبنى"
+            },
+            {
+                id: 81,
+                topic: "bone",
+                question: "Osteoblasts are characterized by all of the following, EXCEPT:",
+                options: [
+                    "They are responsible for bone formation",
+                    "They have basophilic cytoplasm",
+                    "They possess ruffled border",
+                    "They secrete osteoid"
+                ],
+                correct: 2,
+                arabicExplanation: "الأوستيوبلاست ليس لها حافة مجعدة (Ruffled border) - الحافة المجعدة موجودة في الأوستيوكلاست فقط، الأوستيوبلاست خلايا بناء بسيطة مثل البناء يضع الطوب"
+            },
+            {
+                id: 82,
+                topic: "bone",
+                question: "Which of the following cells are responsible for bone formation?",
+                options: [
+                    "Osteoprogenitor cells",
+                    "Osteoblasts",
+                    "Osteocytes",
+                    "Osteoclasts"
+                ],
+                correct: 1,
+                arabicExplanation: "الأوستيوبلاست مسؤولة عن بناء العظم - مثل عمال البناء، تفرز المادة العظمية الجديدة (Osteoid) وتبني العظم طبقة بطبقة"
+            },
+            {
+                id: 83,
+                topic: "bone",
+                question: "The osteoprogenitor cells are characterized by all of the following, EXCEPT:",
+                options: [
+                    "They are stem cells",
+                    "They can differentiate into osteoblasts",
+                    "They are present in the periosteum",
+                    "They secrete bone matrix"
+                ],
+                correct: 3,
+                arabicExplanation: "الخلايا العظمية الأولية لا تفرز مصفوفة العظم - هي خلايا جذعية فقط، مثل الطالب الذي يتخرج ليصبح مهندس (أوستيوبلاست) هو الذي يبني"
+            },
+            {
+                id: 84,
+                topic: "bone",
+                question: "Concerning the periosteum, which is TRUE?",
+                options: [
+                    "It covers all bone surfaces",
+                    "Its outer layer is cellular",
+                    "Its inner layer contains osteoprogenitor cells",
+                    "It is rich in sensory nerve endings"
+                ],
+                correct: 2,
+                arabicExplanation: "الطبقة الداخلية للسمحاق العظمي تحتوي خلايا عظمية أولية - مثل المصنع الذي ينتج عمال بناء جدد، الطبقة الخارجية ليفية للحماية والداخلية لتوليد خلايا بناء"
+            },
+            {
+                id: 85,
+                topic: "bone",
+                question: "Which of the following is NOT a function of bone?",
+                options: [
+                    "Support and protection",
+                    "Calcium homeostasis",
+                    "Hemopoiesis",
+                    "Vitamin D synthesis"
+                ],
+                correct: 3,
+                arabicExplanation: "العظم لا يصنع فيتامين D - فيتامين D يتصنع في الجلد، العظم يخزن الكالسيوم ويصنع خلايا الدم ويدعم الجسم، لكن ما يصنعش فيتامينات"
+            },
+            {
+                id: 86,
+                topic: "bone",
+                question: "The canaliculi in bone connect:",
+                options: [
+                    "Haversian canals to each other",
+                    "Lacunae to each other",
+                    "Volkmann's canals to Haversian canals",
+                    "Periosteum to bone marrow"
+                ],
+                correct: 1,
+                arabicExplanation: "القنيوات (Canaliculi) تربط الفجوات ببعضها - مثل الأنابيب الصغيرة بين الغرف، تسمح بمرور الغذاء والأكسجين بين الخلايا العظمية المجاورة"
+            },
+            {
+                id: 87,
+                topic: "bone",
+                question: "Howship's lacunae are:",
+                options: [
+                    "Spaces occupied by osteoblasts",
+                    "Shallow depressions where osteoclasts lie",
+                    "Spaces occupied by osteocytes",
+                    "Canals containing blood vessels"
+                ],
+                correct: 1,
+                arabicExplanation: "فجوات هاوشب (Howship's lacunae) هي حفر سطحية يسكنها الأوستيوكلاست - مثل الحفارة وهي تحفر في الأرض، الأوستيوكلاست تحفر في العظم وتجلس في الحفرة"
+            },
+            {
+                id: 88,
+                topic: "bone",
+                question: "Which type of bone does NOT contain osteons?",
+                options: [
+                    "Compact bone",
+                    "Cancellous bone",
+                    "Long bone shaft",
+                    "Cortical bone"
+                ],
+                correct: 1,
+                arabicExplanation: "العظم الإسفنجي (Cancellous bone) لا يحتوي أوستيونات - يتكون من عوارض رفيعة، الأوستيونات موجودة في العظم المدمج فقط مثل الأعمدة في البناية العالية"
+            },
+            {
+                id: 89,
+                topic: "bone",
+                question: "Cement lines in bone represent:",
+                options: [
+                    "Boundaries of osteons",
+                    "Sites of bone resorption",
+                    "Areas rich in osteoid",
+                    "Uncalcified bone matrix"
+                ],
+                correct: 0,
+                arabicExplanation: "خطوط الأسمنت (Cement lines) تمثل حدود الأوستيونات - مثل الحدود بين الدول على الخريطة، تفصل بين أوستيون وآخر وتحدد نهاية كل وحدة"
+            },
+            {
+                id: 90,
+                topic: "bone",
+                question: "Sharpey's fibers are:",
+                options: [
+                    "Collagen fibers connecting bone to periosteum",
+                    "Elastic fibers in bone matrix",
+                    "Reticular fibers in bone marrow",
+                    "Nerve fibers in Haversian canals"
+                ],
+                correct: 0,
+                arabicExplanation: "ألياف شاربي (Sharpey's fibers) هي ألياف كولاجين تربط العظم بالسمحاق - مثل المسامير التي تثبت السجادة على الأرض، تثبت السمحاق بقوة على العظم"
+            },
+            {
+                id: 91,
+                topic: "bone",
+                question: "The structural unit of compact bone is:",
+                options: [
+                    "Trabeculae",
+                    "Osteon",
+                    "Lamellae",
+                    "Haversian canal"
+                ],
+                correct: 1,
+                arabicExplanation: "الوحدة البنائية للعظم المدمج هي الأوستيون - مثل الطابق الواحد في البناية، يتكون من صفائح عظمية متحدة المركز حول قناة هافرس في الوسط"
+            },
+            {
+                id: 92,
+                topic: "bone",
+                question: "Osteoid is:",
+                options: [
+                    "Calcified bone matrix",
+                    "Uncalcified bone matrix",
+                    "Bone marrow",
+                    "Periosteum"
+                ],
+                correct: 1,
+                arabicExplanation: "الأوستيويد (Osteoid) هو مصفوفة عظمية غير متكلسة - مثل الأسمنت الطري قبل ما يجف، الأوستيوبلاست تفرزه ثم يتكلس بعد أيام ويصبح عظم صلب"
+            },
+            {
+                id: 93,
+                topic: "bone",
+                question: "Which cells are derived from monocytes?",
+                options: [
+                    "Osteoblasts",
+                    "Osteocytes",
+                    "Osteoclasts",
+                    "Osteoprogenitor cells"
+                ],
+                correct: 2,
+                arabicExplanation: "الأوستيوكلاست مصدرها خلايا الدم وحيدة النواة - تأتي من الدم مثل الجيش الذي يأتي لمهمة الهدم، بينما باقي الخلايا العظمية أصلها من النسيج الضام المحلي"
+            },
+            {
+                id: 94,
+                topic: "bone",
+                question: "The endosteum lines:",
+                options: [
+                    "External surface of bone",
+                    "Internal surface of bone cavities",
+                    "Haversian canals",
+                    "Both b & c"
+                ],
+                correct: 3,
+                arabicExplanation: "السمحاق الداخلي (Endosteum) يبطن التجاويف الداخلية وقنوات هافرس - مثل الطلاء الداخلي للأنبوب، يغطي كل السطوح الداخلية في العظم"
+            },
+            {
+                id: 95,
+                topic: "bone",
+                question: "The inorganic component of bone matrix is mainly:",
+                options: [
+                    "Calcium carbonate",
+                    "Hydroxyapatite crystals",
+                    "Calcium oxide",
+                    "Sodium chloride"
+                ],
+                correct: 1,
+                arabicExplanation: "المكون غير العضوي للعظم هو بلورات الهيدروكسي أباتايت - مثل الحجارة الصغيرة الصلبة، تعطي العظم صلابته ومقاومته للضغط"
+            },
+            {
+                id: 96,
+                topic: "bone",
+                question: "Which layer of periosteum is responsible for bone growth in width?",
+                options: [
+                    "Outer fibrous layer",
+                    "Inner cellular layer",
+                    "Both layers equally",
+                    "Neither layer"
+                ],
+                correct: 1,
+                arabicExplanation: "الطبقة الداخلية الخلوية للسمحاق مسؤولة عن زيادة سمك العظم - تحتوي خلايا أولية تتحول لأوستيوبلاست وتضيف طبقات جديدة من الخارج، مثل لما تضيف طبقات على الكعكة"
+            },
+            {
+                id: 97,
+                topic: "bone",
+                question: "Red bone marrow is mainly found in:",
+                options: [
+                    "Shaft of long bones in adults",
+                    "Flat bones and epiphyses",
+                    "Compact bone",
+                    "Periosteum"
+                ],
+                correct: 1,
+                arabicExplanation: "نخاع العظم الأحمر موجود في العظام المسطحة ونهايات العظام الطويلة - مثل مصنع خلايا الدم، في البالغين معظمه يتحول لنخاع أصفر إلا في هذه المناطق"
+            },
+            {
+                id: 98,
+                topic: "bone",
+                question: "Volkmann's canals are characterized by:",
+                options: [
+                    "Running parallel to bone surface",
+                    "Containing concentric lamellae",
+                    "Running perpendicular to Haversian canals",
+                    "Being surrounded by cement lines"
+                ],
+                correct: 2,
+                arabicExplanation: "قنوات فولكمان عمودية على قنوات هافرس - مثل الشوارع العرضية بين الشوارع الطولية، تربط الأوستيونات ببعضها أفقياً"
+            },
+            {
+                id: 99,
+                topic: "bone",
+                question: "Bone remodeling involves:",
+                options: [
+                    "Only bone formation",
+                    "Only bone resorption",
+                    "Both formation and resorption",
+                    "Neither formation nor resorption"
+                ],
+                correct: 2,
+                arabicExplanation: "إعادة تشكيل العظم تشمل البناء والهدم معاً - مثل تجديد البيت، تهدم الجزء القديم (أوستيوكلاست) وتبني جزء جديد (أوستيوبلاست)، عملية مستمرة طول الحياة"
+            },
+            {
+                id: 100,
+                topic: "bone",
+                question: "The primary function of osteocytes is:",
+                options: [
+                    "Bone formation",
+                    "Bone resorption",
+                    "Maintenance of bone matrix",
+                    "Calcium storage"
+                ],
+                correct: 2,
+                arabicExplanation: "الوظيفة الأساسية للأوستيوسايت هي صيانة مصفوفة العظم - مثل عامل الصيانة في المبنى، يحافظ على سلامة المصفوفة العظمية ويكتشف المشاكل ويصلحها"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = -1;
+        let score = 0;
+        let answeredQuestions = new Set();
+        let filteredQuestions = [...questions];
+        let originalIndex = 0;
+
+        function filterByTopic() {
+            const topic = document.getElementById('topicFilter').value;
+            if (topic === 'all') {
+                filteredQuestions = [...questions];
+            } else {
+                filteredQuestions = questions.filter(q => q.topic === topic);
+            }
+            currentQuestion = 0;
+            selectedOption = -1;
+            answeredQuestions.clear();
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                alert('No questions available for this topic');
+                return;
+            }
+
+            const q = filteredQuestions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${filteredQuestions.length}`;
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1} of ${filteredQuestions.length}`;
+            document.getElementById('scoreCounter').textContent = `Score: ${score}/${answeredQuestions.size}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `<span class="option-label">${String.fromCharCode(65 + index)}.</span> ${option}`;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            document.getElementById('answerSection').classList.remove('show');
+            document.getElementById('arabicExplanation').classList.remove('show');
+            document.getElementById('checkBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('scoreDisplay').style.display = 'none';
+
+            selectedOption = -1;
+            updateProgress();
+            updateNavigationButtons();
+        }
+
+        function selectOption(index) {
+            if (answeredQuestions.has(currentQuestion)) return;
+
+            selectedOption = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedOption === -1) {
+                alert('Please select an answer first');
+                return;
+            }
+
+            const q = filteredQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === selectedOption) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (selectedOption === q.correct && !answeredQuestions.has(currentQuestion)) {
+                score++;
+            }
+
+            answeredQuestions.add(currentQuestion);
+
+            document.getElementById('correctAnswer').textContent = `${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}`;
+            document.getElementById('explanationText').textContent = q.arabicExplanation;
+            document.getElementById('answerSection').classList.add('show');
+            document.getElementById('arabicExplanation').classList.add('show');
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+
+            document.getElementById('scoreCounter').textContent = `Score: ${score}/${answeredQuestions.size}`;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < filteredQuestions.length - 1) {
+                currentQuestion++;
+                selectedOption = -1;
+                loadQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedOption = -1;
+                loadQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        }
+
+        function showFinalScore() {
+            const percentage = (score / filteredQuestions.length) * 100;
+            let message = '';
+
+            if (percentage >= 90) {
+                message = 'Excellent! Outstanding performance! 🌟';
+            } else if (percentage >= 80) {
+                message = 'Very Good! Great job! 👏';
+            } else if (percentage >= 70) {
+                message = 'Good! Keep practicing! 📚';
+            } else if (percentage >= 60) {
+                message = 'Pass! Need more review! 📖';
+            } else {
+                message = 'Keep studying! You can do better! 💪';
+            }
+
+            document.getElementById('finalScore').textContent = `Final Score: ${score}/${filteredQuestions.length}`;
+            document.getElementById('scoreMessage').textContent = `${percentage.toFixed(1)}% • ${message}`;
+            document.getElementById('scoreDisplay').style.display = 'block';
+            document.getElementById('nextBtn').textContent = 'Restart Quiz';
+            document.getElementById('nextBtn').onclick = resetQuiz;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            selectedOption = -1;
+            score = 0;
+            answeredQuestions.clear();
+            document.getElementById('scoreDisplay').style.display = 'none';
+            document.getElementById('nextBtn').textContent = 'Next →';
+            document.getElementById('nextBtn').onclick = nextQuestion;
+            loadQuestion();
+        }
+
+        // Load first question on page load
+        window.onload = function () {
+            loadQuestion();
+        };
+    </script>
+</body>
+
+</html>

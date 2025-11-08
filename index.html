@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام امتحانات طب الأسنان - السنة الأولى</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 40px 30px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .subject-card.histology {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .subject-card.histology:hover {
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.4);
+        }
+
+        .subject-card h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .subject-card p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .subject-card .icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .subject-card .btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .subject-card .btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .subject-card.histology .btn:hover {
+            color: #f5576c;
+        }
+
+        .features {
+            margin-top: 50px;
+            text-align: right;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .features h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .features ul {
+            list-style: none;
+        }
+
+        .features li {
+            color: #34495e;
+            font-size: 16px;
+            margin-bottom: 12px;
+            padding-right: 30px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+            font-size: 20px;
+        }
+
+        /* 🔹 تحسين المظهر على أجهزة الموبايل */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 20px;
+                border-radius: 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 30px;
+            }
+
+            .subjects {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .subject-card {
+                padding: 25px 20px;
+            }
+
+            .subject-card h2 {
+                font-size: 22px;
+            }
+
+            .subject-card p {
+                font-size: 14px;
+            }
+
+            .subject-card .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .features {
+                text-align: left;
+                padding: 20px;
+            }
+
+            .features h3 {
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+
+            .features li {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎓 نظام امتحانات طب الأسنان</h1>
+        <p class="subtitle">السنة الأولى - امتحان 100 تيرم</p>
+
+        <div class="subjects">
+            <a href="Dental-Terminology.html" class="subject-card">
+                <div class="icon">🦷</div>
+                <h2>Dental Terminology</h2>
+                <p>Dr. Gehad</p>
+                <p>مصطلحات طب الأسنان</p>
+                <div class="btn">ابدأ الامتحان</div>
+            </a>
+
+            <a href="Histology.html" class="subject-card histology">
+                <div class="icon">🔬</div>
+                <h2>Histology</h2>
+                <p>Dr. Esraa 2026</p>
+                <p>علم الأنسجة</p>
+                <div class="btn">ابدأ الامتحان</div>
+            </a>
+        </div>
+
+        <div class="features">
+            <h3>مميزات النظام</h3>
+            <ul>
+                <li>عرض سؤال واحد في كل مرة (Atmited Web) للتركيز الكامل</li>
+                <li>الأسئلة والإجابات بالإنجليزية كما في الامتحان الفعلي</li>
+                <li>مثال أو شرح عربي مميز لكل سؤال لسهولة الحفظ</li>
+                <li>تصحيح فوري مع إظهار الإجابة الصحيحة</li>
+                <li>شريط تقدم يوضح مكانك في الامتحان</li>
+                <li>إمكانية التنقل بين الأسئلة للمراجعة</li>
+                <li>حساب النتيجة النهائية تلقائياً</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

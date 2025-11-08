@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Terminology Exam - Dr. Gehad 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .progress-container {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            padding: 40px;
+            min-height: 450px;
+        }
+
+        .question-number {
+            color: #f5576c;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .options {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #ffe8f0;
+            border-color: #f5576c;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #f5576c;
+            color: white;
+            border-color: #f5576c;
+        }
+
+        .option.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-label {
+            font-weight: bold;
+            margin-right: 12px;
+            min-width: 25px;
+        }
+
+        .answer-section {
+            background: #d5f4e6;
+            border-left: 5px solid #27ae60;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            display: none;
+        }
+
+        .answer-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .answer-section h3 {
+            color: #27ae60;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .answer-section h3::before {
+            content: "✓";
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .answer-section p {
+            color: #2c3e50;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .arabic-explanation {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            display: none;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .arabic-explanation.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .arabic-explanation h3 {
+            color: #d35400;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .arabic-explanation h3::before {
+            content: "🦷";
+            margin-left: 10px;
+            font-size: 24px;
+        }
+
+        .arabic-explanation p {
+            color: #2c3e50;
+            font-size: 17px;
+            line-height: 1.9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 40px;
+            background: #f8f9fa;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .score-display {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #a8e6cf 0%, #56ccf2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .score-display h2 {
+            color: #2c3e50;
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .score-display p {
+            color: #34495e;
+            font-size: 20px;
+        }
+
+        .filter-section {
+            padding: 20px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .filter-section label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .filter-section select {
+            padding: 8px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-section select:hover {
+            border-color: #f5576c;
+        }
+
+        /* 📱 تحسين العرض والتجاوب مع الموبايل */
+        @media (max-width: 768px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 15px;
+            }
+
+            .progress-container {
+                padding: 15px 20px;
+            }
+
+            .question-container {
+                padding: 25px 20px;
+                min-height: auto;
+            }
+
+            .question-number {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            .question-text {
+                font-size: 18px;
+                margin-bottom: 20px;
+                line-height: 1.6;
+            }
+
+            .option {
+                font-size: 15px;
+                padding: 14px 15px;
+                border-radius: 10px;
+                margin-bottom: 10px;
+                transition: background 0.2s ease, transform 0.1s ease;
+            }
+
+            .option:active {
+                transform: scale(0.97);
+            }
+
+            .option-label {
+                min-width: 20px;
+                margin-right: 8px;
+            }
+
+            .answer-section,
+            .arabic-explanation {
+                padding: 15px;
+                margin: 15px 0;
+                border-radius: 10px;
+            }
+
+            .answer-section h3,
+            .arabic-explanation h3 {
+                font-size: 16px;
+            }
+
+            .answer-section p,
+            .arabic-explanation p {
+                font-size: 15px;
+            }
+
+            .navigation {
+                flex-direction: column;
+                gap: 12px;
+                padding: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 15px;
+                border-radius: 8px;
+            }
+
+            .score-display {
+                padding: 20px;
+                border-radius: 10px;
+            }
+
+            .score-display h2 {
+                font-size: 26px;
+            }
+
+            .score-display p {
+                font-size: 16px;
+            }
+
+            .filter-section {
+                padding: 15px 20px;
+                text-align: center;
+            }
+
+            .filter-section label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 13px;
+            }
+
+            .filter-section select {
+                width: 100%;
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dental Terminology MCQ Exam System</h1>
+            <p>Midterm Revision • Dr. Gehad 2026</p>
+        </div>
+
+        <div class="filter-section">
+            <label for="topicFilter">Filter by Topic:</label>
+            <select id="topicFilter" onchange="filterByTopic()">
+                <option value="all">All Questions</option>
+                <option value="orthodontics">Orthodontics</option>
+                <option value="pathology">Oral Pathology</option>
+                <option value="anatomy">Tooth Anatomy</option>
+                <option value="terminology">Medical Terminology</option>
+                <option value="occlusion">Occlusion</option>
+            </select>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span id="questionCounter">Question 1 of 100</span>
+                <span id="scoreCounter">Score: 0/0</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <div class="question-number" id="questionNumber"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="answer-section" id="answerSection">
+                <h3>Correct Answer</h3>
+                <p id="correctAnswer"></p>
+            </div>
+
+            <div class="arabic-explanation" id="arabicExplanation">
+                <h3>مثال للحفظ</h3>
+                <p id="explanationText"></p>
+            </div>
+
+            <div class="score-display" id="scoreDisplay" style="display: none;">
+                <h2 id="finalScore"></h2>
+                <p id="scoreMessage"></p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+            <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                topic: "orthodontics",
+                question: "What is the primary purpose of a space maintainer?",
+                options: [
+                    "To align teeth in the dental arch",
+                    "To hold the space of a prematurely lost primary tooth",
+                    "To accelerate eruption of permanent teeth",
+                    "To correct malocclusion"
+                ],
+                correct: 1,
+                arabicExplanation: "يحتفظ بالمساحة عندما يفقد الطفل سن لبني مبكراً - تخيله مثل حارس موقف السيارات يحفظ المكان للسيارة القادمة، هكذا الـ space maintainer يحفظ المكان للسن الدائم"
+            },
+            {
+                id: 2,
+                topic: "orthodontics",
+                question: "Space maintainers are used mainly in which branch of orthodontics?",
+                options: [
+                    "Corrective orthodontics",
+                    "Interceptive orthodontics",
+                    "Preventive orthodontics",
+                    "Surgical orthodontics"
+                ],
+                correct: 1,
+                arabicExplanation: "Interceptive تعني تدخل مبكر لمنع تفاقم المشكلة - مثل ما تمسك الكوب قبل ما يقع ويكسر، هنا بنتدخل مبكراً عشان نمنع الأسنان المجاورة تتحرك وتسد المكان"
+            },
+            {
+                id: 3,
+                topic: "orthodontics",
+                question: "Why is it important to maintain healthy primary teeth?",
+                options: [
+                    "They improve mastication only",
+                    "They guide the eruption of permanent teeth",
+                    "They have no role after age",
+                    "They have no effect on permanent dentition"
+                ],
+                correct: 1,
+                arabicExplanation: "الأسنان اللبنية تعمل كدليل GPS للأسنان الدائمة - تخيل إنها خريطة ترشد السن الدائم للمكان الصحيح، لو الخريطة راحت السن ممكن يظهر في مكان غلط"
+            },
+            {
+                id: 4,
+                topic: "orthodontics",
+                question: "Applying orthodontic forces on deciduous teeth can lead to:",
+                options: [
+                    "Increased tooth eruption rate",
+                    "Root resorption of primary teeth",
+                    "Root elongation of primary teeth",
+                    "Ankylosis of permanent teeth"
+                ],
+                correct: 1,
+                arabicExplanation: "Root resorption يعني ذوبان الجذر - الأسنان اللبنية جذورها ضعيفة مثل الشمعة، لو ضغطت عليها بقوة هتذوب أسرع من الطبيعي وده خطر"
+            },
+            {
+                id: 5,
+                topic: "orthodontics",
+                question: "The proper eruption of permanent teeth depends on:",
+                options: [
+                    "Random emergence pattern",
+                    "Eruption sequence and timing",
+                    "Bone density only",
+                    "Gingival thickness"
+                ],
+                correct: 1,
+                arabicExplanation: "التسلسل والتوقيت مهمين مثل ترتيب الطابور - كل سن له دوره ووقته المحدد، لو واحد دخل قبل دوره هيحصل زحام وفوضى في الفم"
+            },
+            {
+                id: 6,
+                topic: "occlusion",
+                question: "What is the academic term for the horizontal distance or projection of the maxillary incisors beyond the mandibular incisors?",
+                options: [
+                    "Overbite (OB)",
+                    "Anterior crossbite",
+                    "Overjet (OJ)",
+                    "Freeway space"
+                ],
+                correct: 2,
+                arabicExplanation: "Overjet هو المسافة الأفقية بين الأسنان العلوية والسفلية - مثل البلكونة البارزة من البناية، الأسنان العلوية بارزة للأمام بمسافة أفقية"
+            },
+            {
+                id: 7,
+                topic: "occlusion",
+                question: "The position where the teeth are closed, and there is maximum specific fit or keying together of the upper and lower teeth, is called Interdigitation, and is also known as:",
+                options: [
+                    "Rest Position",
+                    "Maximum Intercuspation (MI) or Centric Occlusion (CO)",
+                    "Centric Relation (CR)",
+                    "Protrusive Movement"
+                ],
+                correct: 1,
+                arabicExplanation: "Maximum Intercuspation هو أقصى تشابك بين الأسنان - مثل أصابع اليدين لما تتشابك ببعض، الأسنان العلوية والسفلية تتشابك بأقصى تطابق"
+            },
+            {
+                id: 8,
+                topic: "orthodontics",
+                question: "The term 'Ugly Duckling Stage' in orthodontics originates from the classic fairy tale and refers to the children's teeth often looking:",
+                options: [
+                    "Severely retroclined",
+                    "Perfectly aligned",
+                    "Awkward or 'ugly' before final development and canine eruption",
+                    "Deeply worn due to attrition"
+                ],
+                correct: 2,
+                arabicExplanation: "مرحلة البطة القبيحة - الأسنان الأمامية تبدو غير منتظمة ومتباعدة قبل ظهور الأنياب الدائمة، مثل البطة القبيحة في القصة تصبح جميلة لاحقاً، الأسنان تتحسن بعد ظهور الأنياب"
+            },
+            {
+                id: 9,
+                topic: "terminology",
+                question: "What is the dental term used to describe a space or gap between two central teeth?",
+                options: [
+                    "Overjet",
+                    "Diastema",
+                    "Deep overbite",
+                    "Generalized spacing"
+                ],
+                correct: 1,
+                arabicExplanation: "Diastema هي الفراغ أو الفلجة بين الأسنان الأمامية - مثل الباب المفتوح بين سنتين، شائعة بين القواطع المركزية العلوية"
+            },
+            {
+                id: 10,
+                topic: "orthodontics",
+                question: "The description 'When baby teeth refuse to make way for their successors' and become short below the level of occlusal plane refers to a primary tooth that is:",
+                options: [
+                    "Experiencing premature exfoliation",
+                    "Impacted against the alveolar bone",
+                    "Submerged or infraoccluded",
+                    "Severely crowded in the arch"
+                ],
+                correct: 2,
+                arabicExplanation: "Submerged tooth (السن الغارق) - السن اللبني يصبح أقصر من مستوى الأسنان المجاورة، مثل السفينة الغارقة في البحر، السن يبدو وكأنه غرق تحت مستوى الإطباق"
+            },
+            {
+                id: 11,
+                topic: "orthodontics",
+                question: "A primary (baby) tooth that is ankylosed often appears to be submerged relative to the adjacent permanent teeth because the ankylosed tooth:",
+                options: [
+                    "Is experiencing severe root resorption",
+                    "Has a large diastema around it",
+                    "Their roots are fused to alveolar bone",
+                    "Has excessive overjet"
+                ],
+                correct: 2,
+                arabicExplanation: "Ankylosis يعني التحام جذر السن بعظم الفك - مثل لما يلتصق الطوب بالأسمنت بقوة، السن يلتصق بالعظم ولا يستطيع النمو مع الفك، فيبدو غارقاً"
+            },
+            {
+                id: 12,
+                topic: "orthodontics",
+                question: "Which of the following is a direct consequence of dental ankylosis that can complicate orthodontic treatment?",
+                options: [
+                    "Increased risk of dental caries",
+                    "The tooth cannot be moved orthodontically",
+                    "The tooth becomes mobile",
+                    "The tooth changes color"
+                ],
+                correct: 1,
+                arabicExplanation: "السن الملتحم بالعظم (Ankylosed) لا يمكن تحريكه بالتقويم - مثل المسمار الملحوم في الحائط، مستحيل تحركه، لازم تشيله أو تعمل decoronation"
+            },
+            {
+                id: 13,
+                topic: "orthodontics",
+                question: "The primary definition of the decoronation procedure (crown amputation) is the surgical removal of a tooth's:",
+                options: [
+                    "Root leaving the crown",
+                    "Crown, leaving the root submerged in the alveolar socket",
+                    "Entire tooth (crown and root) for replacement with an implant",
+                    "Periodontal ligament to treat a bone infection"
+                ],
+                correct: 1,
+                arabicExplanation: "Decoronation يعني قطع تاج السن وترك الجذر في العظم - مثل قطع رأس الشجرة وترك الجذور في الأرض، الجذر يذوب تدريجياً ويحافظ على عظم الفك"
+            },
+            {
+                id: 14,
+                topic: "occlusion",
+                question: "What is the defining characteristic of an Anterior Cross-bite?",
+                options: [
+                    "The maxillary incisors excessively overlap the mandibular incisors vertically",
+                    "The mandibular first molar is positioned distal to the maxillary first molar",
+                    "One or more mandibular incisors are positioned labial (in front) to their maxillary antagonists",
+                    "The maxillary posterior teeth occlude lingual to the mandibular posterior teeth"
+                ],
+                correct: 2,
+                arabicExplanation: "Anterior crossbite - الأسنان السفلية الأمامية تكون أمام العلوية - مثل لما السور الأمامي يكون قدام البيت، الطبيعي العكس، العلوية قدام السفلية"
+            },
+            {
+                id: 15,
+                topic: "terminology",
+                question: "Gingival recession is a common term used to describe the migration of the gingival margin in which direction?",
+                options: [
+                    "Apically (toward the root tip)",
+                    "Coronally (toward the crown)",
+                    "Mesially (toward the midline)",
+                    "Lingually (toward the tongue)"
+                ],
+                correct: 0,
+                arabicExplanation: "Gingival recession يعني تراجع اللثة نحو جذر السن - مثل انحسار الماء عن الشاطئ، اللثة تنزل وتكشف جذر السن مما يسبب الحساسية"
+            },
+            {
+                id: 16,
+                topic: "orthodontics",
+                question: "Ectopic eruption is a dental term describing a permanent tooth that erupts in a position that is:",
+                options: [
+                    "Perfectly aligned with the arch",
+                    "Slowly erupting but in the correct position",
+                    "Unusual or incorrect e.g. specific permanent tooth getting 'stuck' against the back of the primary tooth",
+                    "Infraoccluded (submerged)"
+                ],
+                correct: 2,
+                arabicExplanation: "Ectopic eruption يعني ظهور السن في مكان غير طبيعي - مثل لما الزائر يدخل من الشباك بدل الباب، السن يظهر في مكان خاطئ أو يعلق خلف السن اللبني"
+            },
+            {
+                id: 17,
+                topic: "orthodontics",
+                question: "What is the best definition of a dental impacted tooth?",
+                options: [
+                    "A tooth that is congenitally missing from the dental arch",
+                    "A tooth that has completely switched positions with an adjacent tooth in the arch",
+                    "A tooth that has failed to fully erupt into its final functional position within the normal expected time",
+                    "A tooth that is rigidly fused to the alveolar bone (ankylosis)"
+                ],
+                correct: 2,
+                arabicExplanation: "Impacted tooth (السن المنطمر) - فشل في الظهور الكامل في وقته المتوقع، مثل الممثل اللي ما طلعش على المسرح في وقته، السن محبوس تحت اللثة أو العظم"
+            },
+            {
+                id: 18,
+                topic: "orthodontics",
+                question: "A lower jaw that has not grown sufficiently compared to the upper jaw is described using the term:",
+                options: [
+                    "Prognathic maxilla",
+                    "Retrognathic lower jaw (mandible)",
+                    "Orthognathic skeletal pattern",
+                    "Deep overbite"
+                ],
+                correct: 1,
+                arabicExplanation: "Retrognathic mandible يعني فك سفلي متراجع للخلف - مثل الشخص الخجول يرجع للخلف، الفك السفلي صغير أو متراجع مقارنة بالعلوي"
+            },
+            {
+                id: 19,
+                topic: "orthodontics",
+                question: "Which option correctly differentiates the terms retroclined and retrognathic?",
+                options: [
+                    "Retroclined describes the horizontal relationship of the jaws, while retrognathic describes the vertical position of the teeth",
+                    "Retroclined describes the position of maxilla, while retrognathic describes the position of a tooth",
+                    "Retroclined describes a tooth tipped lingually (or palatally), while retrognathic describes a jaw (mandible or maxilla) positioned backward",
+                    "Retroclined refers to a severe deep overbite, while retrognathic refers to a lack of space (crowding)"
+                ],
+                correct: 2,
+                arabicExplanation: "Retroclined = سن مائل للخلف، Retrognathic = فك متراجع للخلف - الأول عن السن والثاني عن الفك كله، مثل الفرق بين باب البيت المائل والبيت كله المتراجع"
+            },
+            {
+                id: 20,
+                topic: "orthodontics",
+                question: "The terminology of Growth Modification means to use functional appliance to encourage forward growth of the mandible is most effective when initiated during which phase of skeletal development?",
+                options: [
+                    "The adult phase",
+                    "Permanent dentition only",
+                    "The pubertal growth spurt",
+                    "The period of deciduous dentition only"
+                ],
+                correct: 2,
+                arabicExplanation: "Growth modification أفضل وقت هو فترة النمو السريع في البلوغ - مثل البناء، أسهل ما تعدل المبنى وهو لسه بيتبني، بعد ما يخلص يصعب التعديل"
+            },
+            {
+                id: 21,
+                topic: "orthodontics",
+                question: "In orthodontics, patient compliance with an extraoral appliance (e.g., headgear) refers to the patient's:",
+                options: [
+                    "Ability to perform daily tooth brushing and flossing",
+                    "Willingness and consistency in wearing the appliance as prescribed by the orthodontist",
+                    "Growth pattern during the pubertal spurt",
+                    "Tolerance for minor pain or discomfort during adjustment appointment"
+                ],
+                correct: 1,
+                arabicExplanation: "Patient compliance يعني التزام المريض بلبس الجهاز حسب تعليمات الطبيب - مثل الالتزام بمواعيد الدواء، لو المريض ما لبسش الجهاز بانتظام العلاج مش هينجح"
+            },
+            {
+                id: 22,
+                topic: "terminology",
+                question: "Which term is the most common synonym used in dentistry to refer to a Panoramic Radiograph?",
+                options: [
+                    "Periapical (PA) film",
+                    "Bite-wing",
+                    "Cephalogram",
+                    "Orthopantomogram (OPG)"
+                ],
+                correct: 3,
+                arabicExplanation: "OPG هو الاسم الشائع للأشعة البانورامية - صورة واحدة تشمل كل الأسنان والفكين، مثل الصورة الجماعية تجمع كل العائلة في صورة واحدة"
+            },
+            {
+                id: 23,
+                topic: "orthodontics",
+                question: "In dental terminology, which option correctly defines the difference between Crown Angulation and Crown Inclination?",
+                options: [
+                    "Crown Inclination is the vertical overlap of the incisors, while Angulation is the horizontal overlap",
+                    "Crown Angulation refers to the mesio-distal tip while Crown Inclination refers to the how much tooth is forward or backward",
+                    "Crown Angulation applies only to incisors, while Inclination applies only to molars",
+                    "Crown Inclination refers to a tooth rigidly fused to the bone, while Angulation refers to a submerged tooth"
+                ],
+                correct: 1,
+                arabicExplanation: "Angulation = ميل السن يمين-يسار (mesio-distal)، Inclination = ميل السن أمام-خلف - مثل برج بيزا مائل للأمام (inclination) أو مائل للجنب (angulation)"
+            },
+            {
+                id: 24,
+                topic: "terminology",
+                question: "Diagnosis and study behind the causes and effects of diseases that impact the mouth, jaws and related structures is:",
+                options: [
+                    "Orthodontics",
+                    "Endodontics",
+                    "Maxillofacial pathology",
+                    "Oral pathology"
+                ],
+                correct: 3,
+                arabicExplanation: "Oral pathology هو علم أمراض الفم - يدرس الأمراض وأسبابها في الفم والفكين، مثل المحقق يبحث عن سبب المشكلة ويشخصها"
+            },
+            {
+                id: 25,
+                topic: "terminology",
+                question: "Pathology is the study of:",
+                options: [
+                    "Lesion",
+                    "Etiology",
+                    "Disease",
+                    "Pathogenesis"
+                ],
+                correct: 2,
+                arabicExplanation: "Pathology هو علم الأمراض - العلم الذي يدرس المرض بكل تفاصيله، الأسباب والتطور والعلاج، مثل دراسة شاملة عن الأعداء"
+            },
+            {
+                id: 26,
+                topic: "terminology",
+                question: "Abnormal tissue change is called:",
+                options: [
+                    "Lesion",
+                    "Etiology",
+                    "Pathology",
+                    "Pathogenesis"
+                ],
+                correct: 0,
+                arabicExplanation: "Lesion يعني آفة أو تغير غير طبيعي في النسيج - مثل البقعة على الملابس، أي تغيير مرضي في الأنسجة سواء ورم أو تقرح أو أي شكل غير طبيعي"
+            },
+            {
+                id: 27,
+                topic: "terminology",
+                question: "Etiology is the:",
+                options: [
+                    "Lesion",
+                    "Cause of disease",
+                    "Study of disease",
+                    "Mechanism of disease development"
+                ],
+                correct: 1,
+                arabicExplanation: "Etiology يعني سبب المرض - مثل السؤال 'ليه المرض ده حصل؟'، البكتيريا أو الفيروس أو الوراثة، كل ده etiology"
+            },
+            {
+                id: 28,
+                topic: "terminology",
+                question: "Pathogenesis is the:",
+                options: [
+                    "Lesion",
+                    "Etiology",
+                    "Pathology",
+                    "Mechanism of disease development"
+                ],
+                correct: 3,
+                arabicExplanation: "Pathogenesis هو آلية تطور المرض - مثل قصة المرض 'كيف حصل؟'، الخطوات من البداية للنهاية، كيف المرض بدأ وتطور"
+            },
+            {
+                id: 29,
+                topic: "terminology",
+                question: "Sign is defined as:",
+                options: [
+                    "A manifestation of disease that the physician observes (fever, high blood pressure)",
+                    "A manifestation of disease apparent to the patient himself (pain, swelling, fever)",
+                    "Mechanism of disease development",
+                    "Abnormal tissue change"
+                ],
+                correct: 0,
+                arabicExplanation: "Sign (علامة) = الطبيب يشوفها ويقيسها - مثل الحرارة والضغط، المريض ممكن ما يحسش بيها لكن الطبيب يكتشفها بالفحص أو الأجهزة"
+            },
+            {
+                id: 30,
+                topic: "terminology",
+                question: "Symptom is defined as:",
+                options: [
+                    "A manifestation of disease that the physician observes (fever, high blood pressure)",
+                    "A manifestation of disease apparent to the patient himself (pain, swelling, fever)",
+                    "Mechanism of disease development",
+                    "Abnormal tissue change"
+                ],
+                correct: 1,
+                arabicExplanation: "Symptom (عرض) = المريض يحس بيه ويشتكي منه - مثل الألم والدوخة، المريض يقول 'أنا حاسس بكذا'، الطبيب مش شايفه لكن المريض حاسسه"
+            },
+            {
+                id: 31,
+                topic: "pathology",
+                question: "Tooth decay caused by bacteria is called:",
+                options: [
+                    "Caries",
+                    "Abscess",
+                    "Inflammation",
+                    "Resorption"
+                ],
+                correct: 0,
+                arabicExplanation: "Caries (التسوس) - البكتيريا تأكل السن مثل النمل يأكل الخشب، تنتج أحماض تذيب المينا وتعمل ثقوب في الأسنان"
+            },
+            {
+                id: 32,
+                topic: "pathology",
+                question: "A localized collection of pus within tissue due to infection is:",
+                options: [
+                    "Caries",
+                    "Abscess",
+                    "Inflammation",
+                    "Resorption"
+                ],
+                correct: 1,
+                arabicExplanation: "Abscess (الخراج) - تجمع صديد (قيح) في مكان محدد بسبب عدوى - مثل الجيب الممتلئ بالسائل الأصفر، الجسم يحاول يحصر البكتيريا في مكان واحد"
+            },
+            {
+                id: 33,
+                topic: "pathology",
+                question: "The body's response to injury, causing swelling, redness, and pain is expressed as:",
+                options: [
+                    "Caries",
+                    "Abscess",
+                    "Inflammation",
+                    "Resorption"
+                ],
+                correct: 2,
+                arabicExplanation: "Inflammation (الالتهاب) - رد فعل الجسم ضد الإصابة، يسبب احمرار وانتفاخ وألم - مثل جرس الإنذار ورجال الإطفاء، الجسم يرسل خلايا دفاعية للمنطقة المصابة"
+            },
+            {
+                id: 34,
+                topic: "pathology",
+                question: "The loss or erosion of dental tissue is:",
+                options: [
+                    "Caries",
+                    "Abscess",
+                    "Inflammation",
+                    "Resorption"
+                ],
+                correct: 3,
+                arabicExplanation: "Resorption (الامتصاص) - فقدان أو تآكل نسيج الأسنان، مثل ذوبان الثلج، النسيج يختفي تدريجياً سواء من الجذر أو التاج"
+            },
+            {
+                id: 35,
+                topic: "pathology",
+                question: "Attrition is defined as:",
+                options: [
+                    "Tooth wear due to tooth-to-tooth contact",
+                    "Tooth wear due to mechanical forces (e.g., brushing)",
+                    "Chemical loss of tooth structure not caused by bacteria (caused by acid exposure)",
+                    "The removal of tissue for examination to determine the presence of disease"
+                ],
+                correct: 0,
+                arabicExplanation: "Attrition - تآكل الأسنان بسبب احتكاك الأسنان ببعضها - مثل احتكاك قطعتين خشب ببعض، الطحن والصرير يسببوا تآكل تدريجي"
+            },
+            {
+                id: 36,
+                topic: "pathology",
+                question: "Abrasion is defined as:",
+                options: [
+                    "Tooth wear due to tooth-to-tooth contact",
+                    "Tooth wear due to mechanical forces (e.g., brushing)",
+                    "Chemical loss of tooth structure not caused by bacteria (caused by acid exposure)",
+                    "The removal of tissue for examination to determine the presence of disease"
+                ],
+                correct: 1,
+                arabicExplanation: "Abrasion - تآكل الأسنان بسبب قوى ميكانيكية خارجية مثل التفريش العنيف - مثل الصنفرة على الخشب، الفرشاة القاسية أو معجون الأسنان الخشن يسبب تآكل"
+            },
+            {
+                id: 37,
+                topic: "pathology",
+                question: "Erosion is defined as:",
+                options: [
+                    "Tooth wear due to tooth-to-tooth contact",
+                    "Tooth wear due to mechanical forces (e.g., brushing)",
+                    "Chemical loss of tooth structure not caused by bacteria (caused by acid exposure)",
+                    "The removal of tissue for examination to determine the presence of disease"
+                ],
+                correct: 2,
+                arabicExplanation: "Erosion - تآكل كيميائي بسبب الأحماض (مشروبات غازية، عصائر، ارتجاع المعدة) - مثل الصدأ على الحديد، الحمض يذيب السن تدريجياً"
+            },
+            {
+                id: 38,
+                topic: "pathology",
+                question: "Biopsy is:",
+                options: [
+                    "Tooth wear due to tooth-to-tooth contact",
+                    "Tooth wear due to mechanical forces (e.g., brushing)",
+                    "Chemical loss of tooth structure not caused by bacteria (caused by acid exposure)",
+                    "The removal of tissue for examination to determine the presence of disease"
+                ],
+                correct: 3,
+                arabicExplanation: "Biopsy (الخزعة) - أخذ عينة من النسيج لفحصها تحت الميكروسكوب - مثل أخذ عينة من الأرض لتحليلها، نشك في مرض خطير فناخد عينة للتأكد"
+            },
+            {
+                id: 39,
+                topic: "pathology",
+                question: "Flat discolored spot with no change in texture or thickness is:",
+                options: [
+                    "Macule",
+                    "Papule",
+                    "Nodule",
+                    "Plaque"
+                ],
+                correct: 0,
+                arabicExplanation: "Macule (بقعة مسطحة) - تغير في اللون فقط بدون ارتفاع، مثل البقعة على الورق، مسطحة تماماً لكن لونها مختلف"
+            },
+            {
+                id: 40,
+                topic: "pathology",
+                question: "Small raised lesion that's less than 1 centimeter around is:",
+                options: [
+                    "Macule",
+                    "Papule",
+                    "Nodule",
+                    "Plaque"
+                ],
+                correct: 1,
+                arabicExplanation: "Papule (حطاطة) - نتوء صغير أقل من 1 سم، مرتفع عن السطح - مثل حبة الأرز الصغيرة، محسوسة ومرئية وصغيرة"
+            },
+            {
+                id: 41,
+                topic: "pathology",
+                question: "Larger, solid raised lesion greater than 1 cm in diameter is:",
+                options: [
+                    "Macule",
+                    "Papule",
+                    "Nodule",
+                    "Plaque"
+                ],
+                correct: 2,
+                arabicExplanation: "Nodule (عقيدة) - نتوء كبير أكبر من 1 سم، صلب ومرتفع - مثل الكرة الصغيرة تحت الجلد، أكبر من الحطاطة وأكثر صلابة"
+            },
+            {
+                id: 42,
+                topic: "pathology",
+                question: "Flat-topped, raised lesion (e.g., leukoplakia) is:",
+                options: [
+                    "Macule",
+                    "Papule",
+                    "Nodule",
+                    "Plaque"
+                ],
+                correct: 3,
+                arabicExplanation: "Plaque (لويحة) - منطقة مرتفعة ومسطحة السطح مثل الطاولة - مثل اللوح المسطح، أكبر من 1 سم ومرتفعة لكن سطحها مستوٍ"
+            },
+            {
+                id: 43,
+                topic: "pathology",
+                question: "Fluid-filled lesion, less than 1 cm is:",
+                options: [
+                    "Macule",
+                    "Papule",
+                    "Vesicle",
+                    "Plaque"
+                ],
+                correct: 2,
+                arabicExplanation: "Vesicle (حويصلة) - فقاعة صغيرة مليئة بسائل أقل من 1 سم - مثل فقاعة الماء على الجلد بعد الحرق، صغيرة وشفافة"
+            },
+            {
+                id: 44,
+                topic: "pathology",
+                question: "Break in the continuity of the entire epithelium with the resultant exposure of the underlying connective tissue is characteristic to:",
+                options: [
+                    "Erosion",
+                    "Ulcer",
+                    "Vesicle",
+                    "Plaque"
+                ],
+                correct: 1,
+                arabicExplanation: "Ulcer (قرحة) - تقطع كامل في الطبقة الطلائية مع كشف النسيج الضام - مثل الحفرة العميقة في الأرض، تصل للطبقات العميقة وتكون مؤلمة"
+            },
+            {
+                id: 45,
+                topic: "pathology",
+                question: "Break in the epithelium extending to but not involving the basal cell layer is:",
+                options: [
+                    "Erosion",
+                    "Ulcer",
+                    "Vesicle",
+                    "Plaque"
+                ],
+                correct: 0,
+                arabicExplanation: "Erosion (تآكل سطحي) - تقطع سطحي لا يصل للطبقة القاعدية - مثل الخدش السطحي، أقل عمقاً من القرحة، يشفى أسرع"
+            },
+            {
+                id: 46,
+                topic: "pathology",
+                question: "Inflammatory response to a minor irritation in the mouth, appearing as a red, bleeding nodule, particularly on the gums is:",
+                options: [
+                    "Granuloma - Chronic inflammation",
+                    "Fibrosis",
+                    "Exudate",
+                    "Necrosis"
+                ],
+                correct: 0,
+                arabicExplanation: "Granuloma (ورم حبيبي) - استجابة التهابية مزمنة، كتلة حمراء تنزف بسهولة - مثل اللحم الزائد الأحمر على اللثة، ينزف عند اللمس"
+            },
+            {
+                id: 47,
+                topic: "pathology",
+                question: "A periapical granuloma is due to:",
+                options: [
+                    "Fibrosis",
+                    "Untreated infection or decay within the tooth",
+                    "Necrosis",
+                    "Hyperplasia"
+                ],
+                correct: 1,
+                arabicExplanation: "Periapical granuloma ينتج من عدوى غير معالجة في قناة الجذر - البكتيريا تخرج من نهاية الجذر وتسبب التهاب مزمن، مثل القنبلة الموقوتة في نهاية السن"
+            },
+            {
+                id: 48,
+                topic: "pathology",
+                question: "Excessive accumulation of fibrous connective tissue is:",
+                options: [
+                    "Fibrosis",
+                    "Exudate",
+                    "Necrosis",
+                    "Hyperplasia"
+                ],
+                correct: 0,
+                arabicExplanation: "Fibrosis (تليف) - تراكم زائد من النسيج الضام الليفي - مثل الندبة الصلبة، الأنسجة الطبيعية تتحول لنسيج ليفي قاسٍ"
+            },
+            {
+                id: 49,
+                topic: "pathology",
+                question: "Fluid due to inflammation is:",
+                options: [
+                    "Fibrosis",
+                    "Exudate",
+                    "Necrosis",
+                    "Hyperplasia"
+                ],
+                correct: 1,
+                arabicExplanation: "Exudate (إفراز التهابي) - سائل يخرج من الأوعية الدموية بسبب الالتهاب - مثل الماء يتسرب من الأنبوب المثقوب، يحتوي بروتينات وخلايا دفاعية"
+            },
+            {
+                id: 50,
+                topic: "pathology",
+                question: "Tissue death is well known as:",
+                options: [
+                    "Fibrosis",
+                    "Exudate",
+                    "Necrosis",
+                    "Hyperplasia"
+                ],
+                correct: 2,
+                arabicExplanation: "Necrosis (موت الأنسجة) - موت الخلايا والأنسجة - مثل النبات الميت، الأنسجة تصبح سوداء وميتة ولازم تتشال"
+            },
+            {
+                id: 51,
+                topic: "pathology",
+                question: "An abnormal increase in the number of normal cells in a tissue, causing it to enlarge is:",
+                options: [
+                    "Hyperplasia",
+                    "Dysplasia",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 0,
+                arabicExplanation: "Hyperplasia (فرط التنسج) - زيادة عدد الخلايا الطبيعية - مثل زيادة عدد الطوب في الحائط، الخلايا طبيعية لكن عددها كثير"
+            },
+            {
+                id: 52,
+                topic: "pathology",
+                question: "Increased cell size with the same number is:",
+                options: [
+                    "Hyperplasia",
+                    "Hypertrophy",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 1,
+                arabicExplanation: "Hypertrophy (تضخم) - زيادة حجم الخلايا لكن العدد ثابت - مثل لاعب كمال الأجسام، العضلات كبرت لكن عدد الخلايا نفسه"
+            },
+            {
+                id: 53,
+                topic: "pathology",
+                question: "Disordered cell growth is:",
+                options: [
+                    "Hyperplasia",
+                    "Dysplasia",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 1,
+                arabicExplanation: "Dysplasia (خلل التنسج) - نمو فوضوي للخلايا، غير منتظم - مثل البناء العشوائي، الخلايا تنمو بشكل غير طبيعي وممكن تتحول لسرطان"
+            },
+            {
+                id: 54,
+                topic: "pathology",
+                question: "Change from one cell type to another is:",
+                options: [
+                    "Hyperplasia",
+                    "Dysplasia",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 2,
+                arabicExplanation: "Metaplasia (حؤول) - تحول نوع خلايا لنوع آخر - مثل تحول السجاد لبلاط، الخلايا تتغير لنوع مختلف للتكيف مع ظروف قاسية"
+            },
+            {
+                id: 55,
+                topic: "pathology",
+                question: "Uncontrolled cell growth resulting in a mass is:",
+                options: [
+                    "Hyperplasia",
+                    "Dysplasia",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 3,
+                arabicExplanation: "Neoplasia (ورم) - نمو خلايا غير منضبط يشكل كتلة - مثل البناء الفوضوي بدون تصريح، خلايا تنمو بدون توقف وتشكل ورم حميد أو خبيث"
+            },
+            {
+                id: 56,
+                topic: "pathology",
+                question: "Incomplete development of an organ or tissue is:",
+                options: [
+                    "Hypoplasia",
+                    "Dysplasia",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 0,
+                arabicExplanation: "Hypoplasia (نقص التنسج) - نمو ناقص للعضو أو النسيج - مثل البناء غير المكتمل، العضو أو السن أصغر من الحجم الطبيعي"
+            },
+            {
+                id: 57,
+                topic: "pathology",
+                question: "Tissue shrinkage is known as:",
+                options: [
+                    "Hypertrophy",
+                    "Atrophy",
+                    "Metaplasia",
+                    "Neoplasia"
+                ],
+                correct: 1,
+                arabicExplanation: "Atrophy (ضمور) - انكماش وصغر حجم النسيج - مثل العضلة لما ما تتستخدمش، تصغر وتضعف تدريجياً"
+            },
+            {
+                id: 58,
+                topic: "anatomy",
+                question: "The surface of the tooth towards or adjacent to lips is:",
+                options: [
+                    "Labial Surface",
+                    "Buccal Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 0,
+                arabicExplanation: "Labial Surface - السطح المواجه للشفاه - السطح الأمامي للأسنان الأمامية، مثل واجهة البيت المطلة على الشارع"
+            },
+            {
+                id: 59,
+                topic: "anatomy",
+                question: "The tooth's surface is towards or adjacent to the mucosa of the cheek:",
+                options: [
+                    "Labial Surface",
+                    "Buccal Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 1,
+                arabicExplanation: "Buccal Surface - السطح المواجه للخد - السطح الخارجي للأسنان الخلفية (الضروس)، مثل الجدار المطل على الجار"
+            },
+            {
+                id: 60,
+                topic: "anatomy",
+                question: "The labial and the buccal surfaces are collectively referred to as:",
+                options: [
+                    "Labial Surface",
+                    "Buccal Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 2,
+                arabicExplanation: "Facial Surfaces - الأسطح الوجهية تشمل Labial و Buccal معاً - مثل كلمة عامة تشمل كل الأسطح الخارجية للأسنان"
+            },
+            {
+                id: 61,
+                topic: "anatomy",
+                question: "The surface that is towards or adjacent to the palate is:",
+                options: [
+                    "Labial Surface",
+                    "Buccal Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 3,
+                arabicExplanation: "Palatal Surface - السطح المواجه لسقف الحلق في الأسنان العلوية - مثل سقف الغرفة، السطح الداخلي للأسنان العلوية"
+            },
+            {
+                id: 62,
+                topic: "anatomy",
+                question: "The surface of the tooth that is towards or adjacent to the tongue is:",
+                options: [
+                    "Lingual Surface",
+                    "Buccal Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 0,
+                arabicExplanation: "Lingual Surface - السطح المواجه للسان في الأسنان السفلية - مثل الأرضية للغرفة، السطح الداخلي للأسنان السفلية"
+            },
+            {
+                id: 63,
+                topic: "anatomy",
+                question: "The surface of the tooth near or towards the midline is:",
+                options: [
+                    "Lingual Surface",
+                    "Mesial Surface",
+                    "Facial Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 1,
+                arabicExplanation: "Mesial Surface - السطح القريب من خط المنتصف - مثل الجدار القريب من باب الشقة، السطح الأقرب لمنتصف الفم"
+            },
+            {
+                id: 64,
+                topic: "anatomy",
+                question: "The surface of the tooth that is away from the midline is:",
+                options: [
+                    "Lingual Surface",
+                    "Mesial Surface",
+                    "Distal Surfaces",
+                    "Palatal Surface"
+                ],
+                correct: 2,
+                arabicExplanation: "Distal Surface - السطح البعيد عن خط المنتصف - مثل الجدار البعيد عن الباب، السطح الأبعد عن منتصف الفم"
+            },
+            {
+                id: 65,
+                topic: "anatomy",
+                question: "The mesial and distal surfaces are collectively called:",
+                options: [
+                    "Lingual Surface",
+                    "Mesial Surface",
+                    "Distal Surfaces",
+                    "Proximal Surface"
+                ],
+                correct: 3,
+                arabicExplanation: "Proximal Surfaces - الأسطح التقاربية تشمل Mesial و Distal - الأسطح المتلامسة مع الأسنان المجاورة، مثل الجدران المشتركة بين الشقق"
+            },
+            {
+                id: 66,
+                topic: "anatomy",
+                question: "The biting or grinding surfaces of posterior teeth is:",
+                options: [
+                    "Lingual Surface",
+                    "Occlusal Surface",
+                    "Incisal Surfaces",
+                    "Proximal Surface"
+                ],
+                correct: 1,
+                arabicExplanation: "Occlusal Surface - سطح المضغ للأسنان الخلفية (الضروس) - مثل سطح الطاولة المستوي، السطح العلوي الذي يطحن الطعام"
+            },
+            {
+                id: 67,
+                topic: "anatomy",
+                question: "Maxillary first premolar has:",
+                options: [
+                    "Single root",
+                    "Bifurcation",
+                    "Trifurcation",
+                    "May be single or bifurcation"
+                ],
+                correct: 3,
+                arabicExplanation: "الضرس الأمامي العلوي الأول قد يكون له جذر واحد أو جذرين - مثل الشجرة ممكن يكون لها جذر واحد قوي أو جذرين، يختلف من شخص لآخر"
+            },
+            {
+                id: 68,
+                topic: "anatomy",
+                question: "Three roots with trifurcation is related to:",
+                options: [
+                    "Maxillary first premolar",
+                    "Mandibular molars",
+                    "Maxillary molars",
+                    "All anteriors"
+                ],
+                correct: 2,
+                arabicExplanation: "الضروس العلوية لها ثلاثة جذور - مثل كرسي ثلاثي الأرجل، أكثر ثباتاً، جذرين في الجهة الخارجية وجذر واحد في الجهة الداخلية"
+            },
+            {
+                id: 69,
+                topic: "anatomy",
+                question: "Any linear elevation on the surface of a tooth is:",
+                options: [
+                    "Fossa",
+                    "Ridge",
+                    "TMJ",
+                    "Pit"
+                ],
+                correct: 1,
+                arabicExplanation: "Ridge (حافة) - ارتفاع خطي على سطح السن - مثل التلة الطويلة، خط مرتفع على سطح السن يعطيه شكله"
+            },
+            {
+                id: 70,
+                topic: "anatomy",
+                question: "A small pinpoint depression at the junction of developmental grooves or at the terminals of those grooves is:",
+                options: [
+                    "Fossa",
+                    "Ridge",
+                    "TMJ",
+                    "Pit"
+                ],
+                correct: 3,
+                arabicExplanation: "Pit (نقرة) - منخفض صغير جداً مثل رأس الدبوس - مثل النقطة الصغيرة، مكان تجمع الأخاديد أو نهايتها، معرض للتسوس"
+            },
+            {
+                id: 71,
+                topic: "anatomy",
+                question: "The landmark in the central fossa of molars where developmental grooves join is:",
+                options: [
+                    "Central pit",
+                    "Ridge",
+                    "TMJ",
+                    "Fossa"
+                ],
+                correct: 0,
+                arabicExplanation: "Central pit - النقرة المركزية في وسط الضرس حيث تلتقي الأخاديد - مثل ميدان التحرير تلتقي فيه الشوارع، مكان التقاء الأخاديد في وسط الضرس"
+            },
+            {
+                id: 72,
+                topic: "anatomy",
+                question: "Any one of the three rounded protuberances found on the incisal ridge of newly erupted incisor teeth is:",
+                options: [
+                    "Mamelon",
+                    "Ridge",
+                    "TMJ",
+                    "Pit"
+                ],
+                correct: 0,
+                arabicExplanation: "Mamelon (النتوءات الثلاثة) - ثلاث نتوءات صغيرة على حافة القاطع الجديد - مثل ثلاث قمم جبلية صغيرة، تختفي مع الاستخدام والاحتكاك"
+            },
+            {
+                id: 73,
+                topic: "terminology",
+                question: "The root word 'dent/o' or 'odont/o' means:",
+                options: [
+                    "Tooth",
+                    "Gums",
+                    "Cheek",
+                    "Saliva"
+                ],
+                correct: 0,
+                arabicExplanation: "dent/o أو odont/o تعني سن - مثل dentist (طبيب الأسنان)، orthodontics (تقويم الأسنان)، الجذر اللاتيني للكلمات المتعلقة بالأسنان"
+            },
+            {
+                id: 74,
+                topic: "terminology",
+                question: "A dental specialty focusing on the treatment of dental pulp and root is:",
+                options: [
+                    "Prosthodontics",
+                    "Periodontics",
+                    "Restorative dentistry",
+                    "Endodontics"
+                ],
+                correct: 3,
+                arabicExplanation: "Endodontics (علاج الجذور) - التخصص الذي يعالج لب السن والجذر - مثل علاج العصب، Endo تعني داخل، يعالج داخل السن"
+            },
+            {
+                id: 75,
+                topic: "terminology",
+                question: "The word 'periodontium' refers to:",
+                options: [
+                    "The surface of the tooth crown",
+                    "The enamel of the tooth",
+                    "The tissues surrounding and supporting the teeth",
+                    "The dental pulp"
+                ],
+                correct: 2,
+                arabicExplanation: "Periodontium - الأنسجة المحيطة بالسن والداعمة له (اللثة، العظم، الرباط) - مثل الأساسات والأعمدة للبناية، تثبت السن في مكانه"
+            },
+            {
+                id: 76,
+                topic: "terminology",
+                question: "The term extraction in dentistry means:",
+                options: [
+                    "Removing a tooth",
+                    "Filling a tooth",
+                    "Cleaning a tooth",
+                    "Restoring a tooth"
+                ],
+                correct: 0,
+                arabicExplanation: "Extraction تعني خلع السن - إزالة السن بالكامل من مكانه، مثل اقتلاع الشجرة من جذورها"
+            },
+            {
+                id: 77,
+                topic: "terminology",
+                question: "The prefix 'eryth' refers to:",
+                options: [
+                    "Blue",
+                    "Green",
+                    "Red",
+                    "Black"
+                ],
+                correct: 2,
+                arabicExplanation: "eryth تعني أحمر - مثل erythrocyte (كرية دم حمراء)، Erythema (احمرار)، البادئة تدل على اللون الأحمر"
+            },
+            {
+                id: 78,
+                topic: "anatomy",
+                question: "Which teeth do premolars replace in the permanent dentition?",
+                options: [
+                    "Primary molars",
+                    "Canines",
+                    "Wisdom teeth",
+                    "Incisors"
+                ],
+                correct: 0,
+                arabicExplanation: "الضروس الأمامية (Premolars) تحل محل الضروس اللبنية - مثل الموظف الجديد يحل محل القديم، البريمولار يطلع مكان المولار اللبني"
+            },
+            {
+                id: 79,
+                topic: "anatomy",
+                question: "According to the universal tooth numbering system, tooth no. 19 is:",
+                options: [
+                    "Upper right second premolar",
+                    "Lower right second premolar",
+                    "Upper right second molar",
+                    "Lower left first molar"
+                ],
+                correct: 3,
+                arabicExplanation: "رقم 19 في النظام العالمي هو الضرس الأول السفلي الأيسر - النظام يبدأ من 1-32، من العلوي اليمين إلى السفلي الأيمن"
+            },
+            {
+                id: 80,
+                topic: "terminology",
+                question: "Exfoliation is the normal, natural process of:",
+                options: [
+                    "Root resorption",
+                    "Shedding baby (deciduous) teeth to make way for permanent teeth",
+                    "Malocclusion",
+                    "Normal Occlusion"
+                ],
+                correct: 1,
+                arabicExplanation: "Exfoliation - التساقط الطبيعي للأسنان اللبنية - مثل سقوط أوراق الشجر في الخريف، الأسنان اللبنية تسقط لتفسح المجال للدائمة"
+            },
+            {
+                id: 81,
+                topic: "orthodontics",
+                question: "Interception in orthodontics refers to treatment:",
+                options: [
+                    "Prevention",
+                    "After exfoliation of teeth",
+                    "When the problem already manifested",
+                    "Normal Occlusion"
+                ],
+                correct: 2,
+                arabicExplanation: "Interception - التدخل بعد ظهور المشكلة لمنع تفاقمها - مثل إطفاء الحريق بعد بدايته، المشكلة موجودة لكن نتدخل مبكراً قبل ما تكبر"
+            },
+            {
+                id: 82,
+                topic: "anatomy",
+                question: "How many wisdom teeth are typically present in the adult human dentition?",
+                options: [
+                    "4",
+                    "10",
+                    "8",
+                    "6"
+                ],
+                correct: 0,
+                arabicExplanation: "أربعة ضروس عقل في الشخص البالغ - واحد في كل ركن من أركان الفم، لكن كثير من الناس ما بتطلعش كلها أو بتنطمر"
+            },
+            {
+                id: 83,
+                topic: "occlusion",
+                question: "Misalignment of the teeth or jaws and considered as deviation from ideal is:",
+                options: [
+                    "Root resorption",
+                    "Exfoliation of teeth",
+                    "Malocclusion",
+                    "Normal Occlusion"
+                ],
+                correct: 2,
+                arabicExplanation: "Malocclusion - سوء الإطباق، عدم انتظام الأسنان أو الفكين - مثل الأسنان المعوجة أو البارزة، أي انحراف عن الوضع المثالي"
+            },
+            {
+                id: 84,
+                topic: "occlusion",
+                question: "Occlusion with accepted deviation from ideal, and does not cause aesthetic or function problem is:",
+                options: [
+                    "Root resorption",
+                    "Ideal occlusion",
+                    "Malocclusion",
+                    "Normal Occlusion"
+                ],
+                correct: 3,
+                arabicExplanation: "Normal Occlusion - إطباق عادي فيه انحراف بسيط لكن مقبول - مثل البيت فيه عيوب صغيرة لكن صالح للسكن، مش مثالي لكن وظيفياً وجمالياً مقبول"
+            },
+            {
+                id: 85,
+                topic: "orthodontics",
+                question: "Crown inclination describes how much a tooth is:",
+                options: [
+                    "Angulation",
+                    "Labial inclination",
+                    "Forward or backward outward",
+                    "Open bite"
+                ],
+                correct: 2,
+                arabicExplanation: "Crown inclination - ميل السن للأمام أو للخلف - مثل برج بيزا مائل للأمام، السن ممكن يميل للشفة أو للسان"
+            },
+            {
+                id: 86,
+                topic: "occlusion",
+                question: "The degree of vertical overlap of the mandibular incisors by their maxillary antagonists is:",
+                options: [
+                    "Open bite",
+                    "Angulation",
+                    "Deep bite or overbite",
+                    "Overjet"
+                ],
+                correct: 2,
+                arabicExplanation: "Overbite - التداخل العمودي للأسنان الأمامية - مثل الغطاء يغطي الصندوق، الأسنان العلوية تغطي السفلية عمودياً"
+            },
+            {
+                id: 87,
+                topic: "occlusion",
+                question: "Maxillary incisors cover up to _______ of mandibular incisor labial surface normally:",
+                options: [
+                    "1/3",
+                    "1/4",
+                    "1/5",
+                    "1/7"
+                ],
+                correct: 0,
+                arabicExplanation: "الأسنان العلوية تغطي ثلث الأسنان السفلية في الحالة الطبيعية - مثل الغطاء يغطي ثلث الصندوق، ده التداخل المثالي"
+            },
+            {
+                id: 88,
+                topic: "occlusion",
+                question: "The distance between the labial surface of the mandibular incisors and the labial aspect of the incisal edge of the maxillary incisors is:",
+                options: [
+                    "Open bite",
+                    "Angulation",
+                    "Deep bite or overbite",
+                    "Overjet"
+                ],
+                correct: 3,
+                arabicExplanation: "Overjet - المسافة الأفقية بين الأسنان العلوية والسفلية - مثل البلكونة البارزة، المسافة الأفقية بين السنتين من الأمام"
+            },
+            {
+                id: 89,
+                topic: "anatomy",
+                question: "The right sequence of eruption in primary teeth is:",
+                options: [
+                    "ABCDE",
+                    "ABDCE",
+                    "AEDCB",
+                    "ACBDE"
+                ],
+                correct: 1,
+                arabicExplanation: "ترتيب ظهور الأسنان اللبنية: A (القاطع المركزي)، B (القاطع الجانبي)، D (الضرس الأول)، C (الناب)، E (الضرس الثاني) - مثل ترتيب الضيوف للحفلة"
+            },
+            {
+                id: 90,
+                topic: "anatomy",
+                question: "The sequence of eruption for permanent teeth is:",
+                options: [
+                    "First molar, central incisor, lateral incisor, first premolar, second premolar, canine, second molar, third molar",
+                    "First molar, central incisor, first premolar, lateral incisor, second premolar, canine, second molar, third molar",
+                    "First molar, central incisor, canine, first premolar, lateral incisor, second premolar, second molar, third molar",
+                    "First molar, central incisor, first premolar, canine, lateral incisor, second premolar, second molar, third molar"
+                ],
+                correct: 0,
+                arabicExplanation: "ترتيب ظهور الأسنان الدائمة: 6 (الضرس الأول)، 1 (القاطع المركزي)، 2 (القاطع الجانبي)، 4 (الضرس الأمامي الأول)، 5 (الضرس الأمامي الثاني)، 3 (الناب)، 7 (الضرس الثاني)، 8 (ضرس العقل)"
+            },
+            {
+                id: 91,
+                topic: "anatomy",
+                question: "The last tooth to shed in primary dentition is:",
+                options: [
+                    "First molar",
+                    "Third molar",
+                    "Canine",
+                    "First bicuspid"
+                ],
+                correct: 2,
+                arabicExplanation: "آخر سن لبني يسقط هو الناب - مثل آخر ضيف يغادر الحفلة، الأنياب اللبنية تسقط في سن 9-12 سنة"
+            },
+            {
+                id: 92,
+                topic: "anatomy",
+                question: "The normal sequence of eruption and shedding is:",
+                options: [
+                    "The tooth that erupts first sheds first",
+                    "The tooth that erupts last sheds first",
+                    "Random pattern",
+                    "All shed at the same time"
+                ],
+                correct: 0,
+                arabicExplanation: "السن اللي يطلع الأول يسقط الأول - مثل الموظف القديم يتقاعد الأول، الترتيب الطبيعي أن السن الذي ظهر مبكراً يسقط مبكراً"
+            },
+            {
+                id: 93,
+                topic: "anatomy",
+                question: "The crown of the tooth is covered by:",
+                options: [
+                    "Cementum",
+                    "Dentin",
+                    "Enamel",
+                    "Pulp"
+                ],
+                correct: 2,
+                arabicExplanation: "المينا (Enamel) تغطي تاج السن - أقوى مادة في الجسم، مثل الدرع الواقي، شفافة ولامعة وتحمي السن"
+            },
+            {
+                id: 94,
+                topic: "anatomy",
+                question: "The root of the tooth is covered by:",
+                options: [
+                    "Cementum",
+                    "Dentin",
+                    "Enamel",
+                    "Pulp"
+                ],
+                correct: 0,
+                arabicExplanation: "الملاط (Cementum) يغطي جذر السن - مثل الأسمنت حول أساس البناية، يثبت الأربطة التي تمسك السن في العظم"
+            },
+            {
+                id: 95,
+                topic: "anatomy",
+                question: "The bulk of tooth structure beneath the enamel and cementum is:",
+                options: [
+                    "Cementum",
+                    "Dentin",
+                    "Enamel",
+                    "Pulp"
+                ],
+                correct: 1,
+                arabicExplanation: "العاج (Dentin) يشكل معظم بنية السن - مثل الجدران الداخلية للبناية، أصفر اللون ومرن نسبياً، يحمي اللب"
+            },
+            {
+                id: 96,
+                topic: "anatomy",
+                question: "The soft tissue inside the tooth containing nerves and blood vessels is:",
+                options: [
+                    "Cementum",
+                    "Dentin",
+                    "Enamel",
+                    "Pulp"
+                ],
+                correct: 3,
+                arabicExplanation: "اللب (Pulp) هو النسيج الرخو داخل السن - مثل قلب البناية، يحتوي الأعصاب والأوعية الدموية، يغذي السن ويحس بالألم"
+            },
+            {
+                id: 97,
+                topic: "anatomy",
+                question: "The hardest substance in the human body is:",
+                options: [
+                    "Bone",
+                    "Dentin",
+                    "Enamel",
+                    "Cementum"
+                ],
+                correct: 2,
+                arabicExplanation: "المينا أقوى مادة في جسم الإنسان - أقوى من العظم، مثل الماس، 96% معادن، لكنها لا تتجدد لو تلفت"
+            },
+            {
+                id: 98,
+                topic: "anatomy",
+                question: "Periodontal ligament connects:",
+                options: [
+                    "Tooth to tooth",
+                    "Tooth to bone",
+                    "Bone to bone",
+                    "Gum to tooth"
+                ],
+                correct: 1,
+                arabicExplanation: "الرباط حول السني (PDL) يربط السن بالعظم - مثل الحبال المطاطية، يثبت السن ويسمح بحركة بسيطة ويمتص الصدمات"
+            },
+            {
+                id: 99,
+                topic: "terminology",
+                question: "The abbreviation TMJ stands for:",
+                options: [
+                    "Tooth-Mandibular Junction",
+                    "Temporomandibular Joint",
+                    "Total Mouth Junction",
+                    "Temporal Molar Joint"
+                ],
+                correct: 1,
+                arabicExplanation: "TMJ = المفصل الفكي الصدغي - المفصل اللي بيربط الفك السفلي بالجمجمة، زي مفصلات الباب، يسمح بفتح وإغلاق الفم"
+            },
+            {
+                id: 100,
+                topic: "terminology",
+                question: "The term 'bruxism' refers to:",
+                options: [
+                    "Tooth decay",
+                    "Grinding or clenching teeth",
+                    "Tooth eruption",
+                    "Gum disease"
+                ],
+                correct: 1,
+                arabicExplanation: "Bruxism (صرير الأسنان) - الطحن أو الضغط على الأسنان - عادةً يحدث أثناء النوم، مثل طحن الحبوب، يسبب تآكل الأسنان وألم الفك"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = -1;
+        let score = 0;
+        let answeredQuestions = new Set();
+        let filteredQuestions = [...questions];
+
+        function filterByTopic() {
+            const topic = document.getElementById('topicFilter').value;
+            if (topic === 'all') {
+                filteredQuestions = [...questions];
+            } else {
+                filteredQuestions = questions.filter(q => q.topic === topic);
+            }
+            currentQuestion = 0;
+            selectedOption = -1;
+            answeredQuestions.clear();
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                alert('No questions available for this topic');
+                return;
+            }
+
+            const q = filteredQuestions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${filteredQuestions.length}`;
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1} of ${filteredQuestions.length}`;
+            document.getElementById('scoreCounter').textContent = `Score: ${score}/${answeredQuestions.size}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `<span class="option-label">${String.fromCharCode(65 + index)}.</span> ${option}`;
+                div.onclick = () => selectOption(index);
+                optionsContainer.appendChild(div);
+            });
+
+            document.getElementById('answerSection').classList.remove('show');
+            document.getElementById('arabicExplanation').classList.remove('show');
+            document.getElementById('checkBtn').style.display = 'inline-block';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('scoreDisplay').style.display = 'none';
+
+            selectedOption = -1;
+            updateProgress();
+            updateNavigationButtons();
+        }
+
+        function selectOption(index) {
+            if (answeredQuestions.has(currentQuestion)) return;
+
+            selectedOption = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedOption === -1) {
+                alert('Please select an answer first');
+                return;
+            }
+
+            const q = filteredQuestions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                } else if (i === selectedOption) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (selectedOption === q.correct && !answeredQuestions.has(currentQuestion)) {
+                score++;
+            }
+
+            answeredQuestions.add(currentQuestion);
+
+            document.getElementById('correctAnswer').textContent = `${String.fromCharCode(65 + q.correct)}. ${q.options[q.correct]}`;
+            document.getElementById('explanationText').textContent = q.arabicExplanation;
+            document.getElementById('answerSection').classList.add('show');
+            document.getElementById('arabicExplanation').classList.add('show');
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+
+            document.getElementById('scoreCounter').textContent = `Score: ${score}/${answeredQuestions.size}`;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < filteredQuestions.length - 1) {
+                currentQuestion++;
+                selectedOption = -1;
+                loadQuestion();
+            } else {
+                showFinalScore();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedOption = -1;
+                loadQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        }
+
+        function showFinalScore() {
+            const percentage = (score / filteredQuestions.length) * 100;
+            let message = '';
+
+            if (percentage >= 90) {
+                message = 'Excellent! Outstanding performance! 🌟';
+            } else if (percentage >= 80) {
+                message = 'Very Good! Great job! 👏';
+            } else if (percentage >= 70) {
+                message = 'Good! Keep practicing! 📚';
+            } else if (percentage >= 60) {
+                message = 'Pass! Need more review! 📖';
+            } else {
+                message = 'Keep studying! You can do better! 💪';
+            }
+
+            document.getElementById('finalScore').textContent = `Final Score: ${score}/${filteredQuestions.length}`;
+            document.getElementById('scoreMessage').textContent = `${percentage.toFixed(1)}% • ${message}`;
+            document.getElementById('scoreDisplay').style.display = 'block';
+            document.getElementById('nextBtn').textContent = 'Restart Quiz';
+            document.getElementById('nextBtn').onclick = resetQuiz;
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            selectedOption = -1;
+            score = 0;
+            answeredQuestions.clear();
+            document.getElementById('scoreDisplay').style.display = 'none';
+            document.getElementById('nextBtn').textContent = 'Next →';
+            document.getElementById('nextBtn').onclick = nextQuestion;
+            loadQuestion();
+        }
+
+        // Load first question on page load
+        window.onload = function () {
+            loadQuestion();
+        };
+    </script>
+</body>
+
+</html>
